@@ -30,7 +30,7 @@ Se relevó `odd/tasks/mejoras.md` y se auditó el código actual:
 
 ## Fases y tareas
 
-### Fase 1 — Lista de postulaciones (S1, S2) — riesgo bajo
+### Fase 1 — Lista de postulaciones (S1, S2) — riesgo bajo — ✅ COMPLETADA (2026-12-05)
 
 - **T1.1 Detalle de solo lectura al clic de fila** (S1)
   - Nuevo `src/components/postulaciones/postulacion-detail-dialog.tsx` (reutiliza `Dialog`).
@@ -104,7 +104,7 @@ Orden recomendado: **F1 → F2 → F3 → F4** (F4 puede adelantarse/paralelizar
 
 ## Decisiones y supuestos
 
-- **D1 (crítica, seguridad) — pendiente de confirmación**: el pedido dice "script que devuelva la contraseña". Guardar la contraseña de forma recuperable es una vulnerabilidad (cualquiera con lectura de la DB o del script obtiene la clave). Recomendación: guardar hash `scrypt` y que el script **resetee** a una nueva contraseña que imprime una vez. Si se exige recuperación exacta, documentar el riesgo aceptado.
+- **D1 (crítica, seguridad) — RESUELTA (opción A)**: se guarda la contraseña con hash `scrypt` (nunca reversible) y el script CLI **resetea** a una contraseña nueva que imprime una vez. Se descarta la recuperación de la contraseña exacta por ser una vulnerabilidad.
 - **D2**: el export replica las columnas del import (asumido).
 - **D3**: "administrador" = el único usuario autenticado; no se agrega rol separado (asumido por single-user S4).
 - **D4**: restore puede requerir reinicio del contenedor para reabrir SQLite (asumido; documentar).
@@ -121,3 +121,4 @@ Orden recomendado: **F1 → F2 → F3 → F4** (F4 puede adelantarse/paralelizar
 
 - L1: pedido original (verbatim): "ahora verifica el archivo mejoras.md de la carpeta odd/tasks/ Organiza un plan en fases registralo en la carpeta odd/tasks/. Crea una nueva rama de trabajo a partir de develop para ejecutarlo."
 - L2 (2026-12-05): verificado `mejoras.md` y auditado el código; plan por fases creado en `odd/tasks/mejoras-plan.md`; rama `feat/mejoras` creada desde `develop`. Hallazgos: no existe auth/admin/export/backup; el detalle de fila y el cambio de estado inline faltan; estadísticas sin leyenda/colores/centrado; discrepancia de runner de tests (D5); decisión D1 pendiente.
+- L3 (2026-12-05) — F1 COMPLETADA: detalle read-only al clic de fila (`postulacion-detail-dialog.tsx`, stopPropagation en acciones) y cambio de estado inline (`PATCH /api/postulaciones/[id]/estado`, `updateEstado`, Select compacto en la celda Estado con actualización optimista + revert). Refactor menor: formatters movidos a `src/lib/format.ts`. Verificación: `npm run lint` OK, `npm run build` OK, runtime navegador con datos reales: clic de fila abre el modal, cambio de estado persiste en DB y la consola queda sin errores/warnings. D1 resuelta (opción A: scrypt + script reset).

@@ -3,8 +3,10 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { ESTADO_BADGE_CLASS, ESTADO_LABELS } from "@/lib/labels";
-import type { Postulacion } from "@/lib/types";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ESTADO_BADGE_CLASS, ESTADO_LABELS, ESTADO_OPTIONS } from "@/lib/labels";
+import { formatFecha, formatRemuneracion } from "@/lib/format";
+import type { Estado, Postulacion } from "@/lib/types";
 import { ExternalLink, Pencil, Trash2 } from "lucide-react";
 import { cn } from "cn";
 
@@ -12,22 +14,17 @@ interface PostulacionesTableProps {
   postulaciones: Postulacion[];
   onEdit: (p: Postulacion) => void;
   onDelete: (p: Postulacion) => void;
+  onRowClick: (p: Postulacion) => void;
+  onChangeEstado: (p: Postulacion, estado: Estado) => void;
 }
 
-const CURRENCY_LOCALE: Record<string, string> = { ARS: "es-AR", USD: "en-US", EUR: "de-DE" };
-
-function formatRemuneracion(valor: number | null, moneda: string | null) {
-  if (valor === null) return "—";
-  if (!moneda) return valor.toLocaleString("es-AR");
-  return new Intl.NumberFormat(CURRENCY_LOCALE[moneda] ?? "es-AR", { style: "currency", currency: moneda }).format(valor);
-}
-
-function formatFecha(iso: string | null) {
-  if (!iso) return "—";
-  return new Date(iso).toLocaleDateString("es-AR", { timeZone: "UTC" });
-}
-
-export function PostulacionesTable({ postulaciones, onEdit, onDelete }: PostulacionesTableProps) {
+export function PostulacionesTable({
+  postulaciones,
+  onEdit,
+  onDelete,
+  onRowClick,
+  onChangeEstado,
+}: PostulacionesTableProps) {
   if (postulaciones.length === 0) {
     return (
       <div className="rounded-xl border bg-card py-16 text-center shadow-sm">
@@ -57,10 +54,28 @@ export function PostulacionesTable({ postulaciones, onEdit, onDelete }: Postulac
         </TableHeader>
         <TableBody>
           {postulaciones.map((p) => (
-            <TableRow key={p.id}>
+            <TableRow key={p.id} onClick={() => onRowClick(p)} className="cursor-pointer">
               <TableCell className="whitespace-nowrap">{p.plataforma.nombre}</TableCell>
-              <TableCell>
-                <Badge className={cn("font-normal", ESTADO_BADGE_CLASS[p.estado])}>{ESTADO_LABELS[p.estado]}</Badge>
+              <TableCell onClick={(e) => e.stopPropagation()}>
+                <Select value={p.estado} onValueChange={(v) => onChangeEstado(p, v as Estado)}>
+                  <SelectTrigger
+                    size="sm"
+                    aria-label="Cambiar estado"
+                    className={cn(
+                      "h-6 gap-1 rounded-full border-transparent px-2 text-xs font-medium focus-visible:ring-2",
+                      ESTADO_BADGE_CLASS[p.estado],
+                    )}
+                  >
+                    <SelectValue>{(v: string) => ESTADO_LABELS[v as Estado] ?? v}</SelectValue>
+                  </SelectTrigger>
+                  <SelectContent>
+                    {ESTADO_OPTIONS.map((e) => (
+                      <SelectItem key={e} value={e}>
+                        {ESTADO_LABELS[e]}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </TableCell>
               <TableCell className="whitespace-nowrap">{formatFecha(p.fechaPostulacion)}</TableCell>
               <TableCell className="whitespace-nowrap font-medium">{p.empresa}</TableCell>
@@ -83,7 +98,7 @@ export function PostulacionesTable({ postulaciones, onEdit, onDelete }: Postulac
                 {p.observaciones || "—"}
               </TableCell>
               <TableCell className="text-right">
-                <div className="flex justify-end gap-1">
+                <div className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
                   {p.urlAviso && (
                     <a
                       href={p.urlAviso}

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { PerfilBar } from "@/components/perfil-bar";
 import { FiltersBar } from "@/components/postulaciones/filters-bar";
 import { PostulacionesTable } from "@/components/postulaciones/postulaciones-table";
+import { PostulacionDetailDialog } from "@/components/postulaciones/postulacion-detail-dialog";
 import { PostulacionFormDialog } from "@/components/postulaciones/postulacion-form-dialog";
 import { ImportButton } from "@/components/postulaciones/import-button";
 import {
@@ -14,8 +15,9 @@ import {
   fetchFormatos,
   fetchPlataformas,
   fetchPostulaciones,
+  updateEstado,
 } from "@/lib/api-client";
-import type { Catalogo, Postulacion, PostulacionFilters } from "@/lib/types";
+import type { Catalogo, Estado, Postulacion, PostulacionFilters } from "@/lib/types";
 import { Plus } from "lucide-react";
 
 const EMPTY_FILTERS: PostulacionFilters = {
@@ -37,6 +39,8 @@ export function PostulacionesView() {
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Postulacion | null>(null);
+  const [detail, setDetail] = useState<Postulacion | null>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
 
   useEffect(() => {
     Promise.all([fetchPlataformas(), fetchCvs(), fetchFormatos()]).then(([p, c, f]) => {
@@ -74,6 +78,22 @@ export function PostulacionesView() {
     setDialogOpen(true);
   }
 
+  function openDetail(p: Postulacion) {
+    setDetail(p);
+    setDetailOpen(true);
+  }
+
+  async function handleChangeEstado(p: Postulacion, estado: Estado) {
+    const previo = p.estado;
+    setPostulaciones((list) => list.map((x) => (x.id === p.id ? { ...x, estado } : x)));
+    try {
+      await updateEstado(p.id, estado);
+    } catch {
+      setPostulaciones((list) => list.map((x) => (x.id === p.id ? { ...x, estado: previo } : x)));
+      toast.error("No se pudo cambiar el estado");
+    }
+  }
+
   async function handleDelete(p: Postulacion) {
     if (!window.confirm(`¿Eliminar la postulación a "${p.empresa}"?`)) return;
     try {
@@ -103,8 +123,16 @@ export function PostulacionesView() {
       {loading ? (
         <p className="py-10 text-center text-sm text-muted-foreground">Cargando...</p>
       ) : (
-        <PostulacionesTable postulaciones={postulaciones} onEdit={openEdit} onDelete={handleDelete} />
+        <PostulacionesTable
+          postulaciones={postulaciones}
+          onEdit={openEdit}
+          onDelete={handleDelete}
+          onRowClick={openDetail}
+          onChangeEstado={handleChangeEstado}
+        />
       )}
+
+      <PostulacionDetailDialog open={detailOpen} onOpenChange={setDetailOpen} postulacion={detail} />
 
       <PostulacionFormDialog
         open={dialogOpen}

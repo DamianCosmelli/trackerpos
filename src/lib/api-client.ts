@@ -1,5 +1,6 @@
 import type {
   Catalogo,
+  Estado,
   ImportResult,
   Perfil,
   Postulacion,
@@ -124,6 +125,14 @@ export function updatePostulacion(id: string, values: PostulacionFormValues): Pr
 
 export function deletePostulacion(id: string): Promise<void> {
   return fetch(`/api/postulaciones/${id}`, { method: "DELETE" }).then((r) => handle(r));
+}
+
+export function updateEstado(id: string, estado: Estado): Promise<Postulacion> {
+  return fetch(`/api/postulaciones/${id}/estado`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ estado }),
+  }).then((r) => handle(r));
 }
 
 export function fetchStats(): Promise<Stats> {
