@@ -7,6 +7,7 @@ import { cn } from "cn";
 const LINKS = [
   { href: "/", label: "Postulaciones" },
   { href: "/estadisticas", label: "Estadísticas" },
+  { href: "/admin", label: "Administración" },
 ];
 
 export function NavLinks() {

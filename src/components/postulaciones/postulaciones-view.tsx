@@ -8,7 +8,6 @@ import { FiltersBar } from "@/components/postulaciones/filters-bar";
 import { PostulacionesTable } from "@/components/postulaciones/postulaciones-table";
 import { PostulacionDetailDialog } from "@/components/postulaciones/postulacion-detail-dialog";
 import { PostulacionFormDialog } from "@/components/postulaciones/postulacion-form-dialog";
-import { ImportButton } from "@/components/postulaciones/import-button";
 import {
   deletePostulacion,
   fetchCvs,
@@ -109,7 +108,6 @@ export function PostulacionesView() {
     <div className="space-y-4">
       <div className="flex items-stretch gap-2">
         <PerfilBar className="flex-1" />
-        <ImportButton onImported={reload} />
       </div>
 
       <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">

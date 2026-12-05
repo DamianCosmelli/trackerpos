@@ -1,6 +1,6 @@
 import ExcelJS from "exceljs";
 import { parse as parseDate, isValid } from "date-fns";
-import { estadoValues } from "@/lib/validation";
+import { estadoValues, monedaValues } from "@/lib/validation";
 
 const FORMATO_COLUMN_LABELS = ["Form Web", "Postulacion Directa", "Email", "Linkedin Chat"];
 
@@ -22,6 +22,7 @@ export interface ParsedPostulacionRow {
   cvNombre: string | null;
   formatoNombres: string[];
   remuneracionBruta: number | null;
+  moneda: (typeof monedaValues)[number];
   fechaContactado: Date | null;
   observaciones: string | null;
 }
@@ -44,6 +45,13 @@ function normalizeLabel(value: unknown): string {
 
 function normalizeForEstado(value: unknown): string {
   return normalizeLabel(value).replace(/\s+/g, "");
+}
+
+function parseMoneda(value: string): (typeof monedaValues)[number] {
+  const text = normalizeLabel(value).replace(/\./g, "");
+  if (text === "usd" || text.startsWith("dolar") || text.startsWith("dólar")) return "USD";
+  if (text === "eur" || text.startsWith("euro")) return "EUR";
+  return "ARS";
 }
 
 function cellText(value: ExcelJS.CellValue): string {
@@ -85,6 +93,7 @@ interface ColumnMap {
   cvColumns: { col: number; nombre: string }[];
   formatoColumns: { col: number; nombre: string }[];
   remuneracionBruta: number | null;
+  moneda: number | null;
   fechaContactado: number | null;
   observaciones: number | null;
   url: number | null;
@@ -125,6 +134,7 @@ function buildColumnMap(headerRow: ExcelJS.Row): ColumnMap {
   const puesto = find((l) => l === "puesto");
   const urlAviso = find((l) => l === "url aviso");
   const remuneracionBruta = find((l) => l.startsWith("rem"));
+  const moneda = find((l) => l === "moneda");
   const fechaContactado = find((l) => l.startsWith("fecha de contacto"));
   const observaciones = find((l) => l === "observaciones");
   const url = find((l) => l === "url");
@@ -164,6 +174,7 @@ function buildColumnMap(headerRow: ExcelJS.Row): ColumnMap {
     cvColumns,
     formatoColumns,
     remuneracionBruta,
+    moneda,
     fechaContactado,
     observaciones,
     url,
@@ -242,6 +253,7 @@ export async function parseExcelBuffer(buffer: Buffer): Promise<ParsedWorkbook> 
     const remuneracionBruta = columns.remuneracionBruta
       ? cellNumber(row.getCell(columns.remuneracionBruta).value)
       : null;
+    const moneda = parseMoneda(columns.moneda ? cellText(row.getCell(columns.moneda).value) : "");
     const fechaContactado = columns.fechaContactado ? cellDate(row.getCell(columns.fechaContactado).value) : null;
 
     const observacionesBase = columns.observaciones ? cellText(row.getCell(columns.observaciones).value).trim() : "";
@@ -272,6 +284,7 @@ export async function parseExcelBuffer(buffer: Buffer): Promise<ParsedWorkbook> 
       cvNombre,
       formatoNombres,
       remuneracionBruta,
+      moneda,
       fechaContactado,
       observaciones,
     });

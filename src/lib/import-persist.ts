@@ -42,7 +42,7 @@ export async function persistParsedRows(rows: ParsedPostulacionRow[]): Promise<P
         cvId: cv?.id ?? null,
         formatoIds: formatos.map((f) => f.id),
         remuneracionBruta: row.remuneracionBruta ?? undefined,
-        moneda: "ARS",
+        moneda: row.moneda,
         contacto: undefined,
         fechaContactado: row.fechaContactado ?? undefined,
         observaciones: row.observaciones ?? undefined,
