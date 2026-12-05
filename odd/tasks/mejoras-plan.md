@@ -85,7 +85,7 @@ Se relevó `odd/tasks/mejoras.md` y se auditó el código actual:
 - Aceptación: import/export/backup/restore operan desde `/admin` y requieren sesión; export genera un archivo que el import puede releer; restore deja la app operativa (o documenta reinicio requerido).
 - Evidencia: ciclo backup → modificar datos → restore → datos restaurados; export → import del mismo archivo.
 
-### Fase 4 — Estadísticas (S9, S10, S11) — riesgo bajo
+### Fase 4 — Estadísticas (S9, S10, S11) — riesgo bajo — ✅ COMPLETADA (2026-12-05)
 
 - **T4.1 Leyenda en recuento por estado** (S9): `Legend` de Recharts o lista de referencias (label + color) derivada del `ChartConfig`.
 - **T4.2 Color por columna en recuento por plataforma** (S10): `<Cell fill={palette[i]}>` por barra; tooltip coherente.
@@ -122,3 +122,4 @@ Orden recomendado: **F1 → F2 → F3 → F4** (F4 puede adelantarse/paralelizar
 - L1: pedido original (verbatim): "ahora verifica el archivo mejoras.md de la carpeta odd/tasks/ Organiza un plan en fases registralo en la carpeta odd/tasks/. Crea una nueva rama de trabajo a partir de develop para ejecutarlo."
 - L2 (2026-12-05): verificado `mejoras.md` y auditado el código; plan por fases creado en `odd/tasks/mejoras-plan.md`; rama `feat/mejoras` creada desde `develop`. Hallazgos: no existe auth/admin/export/backup; el detalle de fila y el cambio de estado inline faltan; estadísticas sin leyenda/colores/centrado; discrepancia de runner de tests (D5); decisión D1 pendiente.
 - L3 (2026-12-05) — F1 COMPLETADA: detalle read-only al clic de fila (`postulacion-detail-dialog.tsx`, stopPropagation en acciones) y cambio de estado inline (`PATCH /api/postulaciones/[id]/estado`, `updateEstado`, Select compacto en la celda Estado con actualización optimista + revert). Refactor menor: formatters movidos a `src/lib/format.ts`. Verificación: `npm run lint` OK, `npm run build` OK, runtime navegador con datos reales: clic de fila abre el modal, cambio de estado persiste en DB y la consola queda sin errores/warnings. D1 resuelta (opción A: scrypt + script reset).
+- L4 (2026-12-05) — F4 COMPLETADA: leyenda de estado con colores (`ChartLegend`/`ChartLegendContent`), barras por plataforma con color propio (`Cell` + `PLATAFORMA_COLORS`) y valores de totales centrados (`text-center`). Verificación: lint/build OK; runtime navegador (/estadisticas): leyenda visible con 3 estados, 3 barras de colores distintos (chart-1/2/3), totales centrados, consola sin errores.
