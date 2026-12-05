@@ -6,6 +6,14 @@ import { Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { createCatalog, deleteCatalog, fetchCatalog, updateCatalog } from "@/lib/api-client";
 import type { Catalogo } from "@/lib/types";
 
@@ -19,6 +27,8 @@ export function CatalogManager({ title, endpoint }: CatalogManagerProps) {
   const [nombre, setNombre] = useState("");
   const [editing, setEditing] = useState<Catalogo | null>(null);
   const [loading, setLoading] = useState(true);
+  const [deleteTarget, setDeleteTarget] = useState<Catalogo | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   async function reload() {
     setLoading(true);
@@ -58,13 +68,16 @@ export function CatalogManager({ title, endpoint }: CatalogManagerProps) {
   }
 
   async function handleDelete(item: Catalogo) {
-    if (!window.confirm(`¿Eliminar "${item.nombre}"?`)) return;
+    setDeleting(true);
     try {
       await deleteCatalog(endpoint, item.id);
       toast.success("Registro eliminado");
+      setDeleteTarget(null);
       await reload();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "No se pudo eliminar el registro");
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -114,7 +127,7 @@ export function CatalogManager({ title, endpoint }: CatalogManagerProps) {
                     <Pencil className="size-4" />
                     Modificar
                   </Button>
-                  <Button type="button" variant="ghost" size="sm" onClick={() => void handleDelete(item)}>
+                  <Button type="button" variant="ghost" size="sm" onClick={() => setDeleteTarget(item)}>
                     <Trash2 className="size-4" />
                     Eliminar
                   </Button>
@@ -125,6 +138,37 @@ export function CatalogManager({ title, endpoint }: CatalogManagerProps) {
           </div>
         )}
       </CardContent>
+      <Dialog
+        open={deleteTarget !== null}
+        onOpenChange={(open) => {
+          if (!open && !deleting) setDeleteTarget(null);
+        }}
+      >
+        <DialogContent showCloseButton={!deleting} className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Eliminar {title.toLowerCase()}</DialogTitle> 
+          </DialogHeader>
+            <DialogDescription className="text-sm text-muted-foreground text-center">
+              Vas a eliminar <br></br><span className="font-bold text-foreground">{deleteTarget?.nombre}</span>.
+              <br></br>Esta acción no se puede deshacer.
+            </DialogDescription>
+          <DialogFooter>
+            <Button type="button" variant="outline" disabled={deleting} onClick={() => setDeleteTarget(null)}>
+              Cancelar
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              disabled={deleting || !deleteTarget}
+              onClick={() => {
+                if (deleteTarget) void handleDelete(deleteTarget);
+              }}
+            >
+              {deleting ? "Eliminando..." : "Eliminar"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </Card>
   );
 }
