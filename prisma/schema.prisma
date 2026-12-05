@@ -1,0 +1,81 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Estado {
+  ENVIADO
+  EN_CURSO
+  RECHAZADO
+  STANDBY
+}
+
+enum Moneda {
+  ARS
+  USD
+  EUR
+}
+
+model Plataforma {
+  id            String        @id @default(cuid())
+  nombre        String        @unique
+  createdAt     DateTime      @default(now())
+  postulaciones Postulacion[]
+}
+
+model Cv {
+  id            String        @id @default(cuid())
+  nombre        String        @unique
+  createdAt     DateTime      @default(now())
+  postulaciones Postulacion[]
+}
+
+model FormatoPostulacion {
+  id            String                @id @default(cuid())
+  nombre        String                @unique
+  createdAt     DateTime              @default(now())
+  postulaciones PostulacionFormato[]
+}
+
+model Postulacion {
+  id                String               @id @default(cuid())
+  plataformaId      String
+  plataforma        Plataforma           @relation(fields: [plataformaId], references: [id])
+  estado            Estado
+  fechaPostulacion  DateTime
+  empresa           String
+  puesto            String
+  urlAviso          String?
+  cvId              String?
+  cv                Cv?                  @relation(fields: [cvId], references: [id])
+  formatos          PostulacionFormato[]
+  remuneracionBruta Float?
+  moneda            Moneda?
+  contacto          String?
+  fechaContactado   DateTime?
+  observaciones     String?
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+}
+
+model PostulacionFormato {
+  postulacionId String
+  postulacion   Postulacion        @relation(fields: [postulacionId], references: [id], onDelete: Cascade)
+  formatoId     String
+  formato       FormatoPostulacion @relation(fields: [formatoId], references: [id])
+
+  @@id([postulacionId, formatoId])
+}
+
+model Perfil {
+  id           Int     @id
+  linkedinUrl  String?
+  portfolioUrl String?
+}
