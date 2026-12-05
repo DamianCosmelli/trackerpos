@@ -60,6 +60,50 @@ export function createFormato(nombre: string): Promise<Catalogo> {
   }).then((r) => handle(r));
 }
 
+export function fetchEmpresas(): Promise<Catalogo[]> {
+  return fetch("/api/empresas").then((r) => handle(r));
+}
+
+export function fetchEstados(): Promise<Catalogo[]> {
+  return fetch("/api/estados").then((r) => handle(r));
+}
+
+export function fetchMonedas(): Promise<Catalogo[]> {
+  return fetch("/api/monedas").then((r) => handle(r));
+}
+
+export function fetchCatalog(endpoint: string): Promise<Catalogo[]> {
+  return fetch(`/api/${endpoint}`).then((r) => handle(r));
+}
+
+export function createCatalog(endpoint: string, nombre: string): Promise<Catalogo> {
+  return fetch(`/api/${endpoint}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nombre }),
+  }).then((r) => handle(r));
+}
+
+export function updateCatalog(endpoint: string, id: string, nombre: string): Promise<Catalogo> {
+  return fetch(`/api/${endpoint}/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nombre }),
+  }).then((r) => handle(r));
+}
+
+export function deleteCatalog(endpoint: string, id: string): Promise<void> {
+  return fetch(`/api/${endpoint}/${id}`, { method: "DELETE" }).then((r) => handle(r));
+}
+
+export function createEmpresa(nombre: string): Promise<Catalogo> {
+  return fetch("/api/empresas", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nombre }),
+  }).then((r) => handle(r));
+}
+
 export function fetchPerfil(): Promise<Perfil> {
   return fetch("/api/perfil").then((r) => handle(r));
 }
@@ -94,7 +138,7 @@ function toPayload(values: PostulacionFormValues) {
     plataformaId: values.plataformaId,
     estado: values.estado,
     fechaPostulacion: values.fechaPostulacion,
-    empresa: values.empresa,
+    empresaId: values.empresaId,
     puesto: values.puesto,
     urlAviso: values.urlAviso || undefined,
     cvId: values.cvId || null,

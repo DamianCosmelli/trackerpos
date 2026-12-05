@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { postulacionInputSchema } from "@/lib/validation";
 import { zodErrorResponse, notFoundResponse } from "@/lib/api-helpers";
-import { postulacionInclude, updatePostulacion } from "@/lib/postulaciones";
+import { postulacionInclude, serializePostulacion, updatePostulacion } from "@/lib/postulaciones";
 import { requireApiSession } from "@/lib/auth";
 
 type Params = { params: Promise<{ id: string }> };
@@ -14,7 +14,7 @@ export async function GET(_request: Request, { params }: Params) {
   const { id } = await params;
   const postulacion = await prisma.postulacion.findUnique({ where: { id }, include: postulacionInclude });
   if (!postulacion) return notFoundResponse("Postulación");
-  return NextResponse.json(postulacion);
+  return NextResponse.json(serializePostulacion(postulacion));
 }
 
 export async function PATCH(request: Request, { params }: Params) {

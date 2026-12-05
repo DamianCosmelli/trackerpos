@@ -11,6 +11,9 @@ import { PostulacionFormDialog } from "@/components/postulaciones/postulacion-fo
 import {
   deletePostulacion,
   fetchCvs,
+  fetchEmpresas,
+  fetchEstados,
+  fetchMonedas,
   fetchFormatos,
   fetchPlataformas,
   fetchPostulaciones,
@@ -34,6 +37,9 @@ export function PostulacionesView() {
   const [plataformas, setPlataformas] = useState<Catalogo[]>([]);
   const [cvs, setCvs] = useState<Catalogo[]>([]);
   const [formatos, setFormatos] = useState<Catalogo[]>([]);
+  const [empresas, setEmpresas] = useState<Catalogo[]>([]);
+  const [estados, setEstados] = useState<Catalogo[]>([]);
+  const [monedas, setMonedas] = useState<Catalogo[]>([]);
   const [filters, setFilters] = useState<PostulacionFilters>(EMPTY_FILTERS);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -42,10 +48,13 @@ export function PostulacionesView() {
   const [detailOpen, setDetailOpen] = useState(false);
 
   useEffect(() => {
-    Promise.all([fetchPlataformas(), fetchCvs(), fetchFormatos()]).then(([p, c, f]) => {
+    Promise.all([fetchPlataformas(), fetchCvs(), fetchFormatos(), fetchEmpresas(), fetchEstados(), fetchMonedas()]).then(([p, c, f, e, es, m]) => {
       setPlataformas(p);
       setCvs(c);
       setFormatos(f);
+      setEmpresas(e);
+      setEstados(es);
+      setMonedas(m);
     });
   }, []);
 
@@ -111,7 +120,14 @@ export function PostulacionesView() {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">
-        <FiltersBar filters={filters} onChange={setFilters} plataformas={plataformas} cvs={cvs} />
+        <FiltersBar
+          filters={filters}
+          onChange={setFilters}
+          plataformas={plataformas}
+          cvs={cvs}
+          estados={estados}
+          monedas={monedas}
+        />
         <Button onClick={openCreate} className="ml-auto">
           <Plus className="size-4" />
           Nueva postulación
@@ -127,6 +143,7 @@ export function PostulacionesView() {
           onDelete={handleDelete}
           onRowClick={openDetail}
           onChangeEstado={handleChangeEstado}
+          estados={estados}
         />
       )}
 
@@ -139,9 +156,13 @@ export function PostulacionesView() {
         plataformas={plataformas}
         cvs={cvs}
         formatos={formatos}
+        empresas={empresas}
+        estados={estados}
+        monedas={monedas}
         onPlataformasChange={setPlataformas}
         onCvsChange={setCvs}
         onFormatosChange={setFormatos}
+        onEmpresasChange={setEmpresas}
         onSaved={reload}
       />
     </div>

@@ -9,15 +9,15 @@ export const catalogoNombreSchema = z.object({
 
 export const postulacionInputSchema = z.object({
   plataformaId: z.string().min(1, "La plataforma es obligatoria"),
-  estado: z.enum(estadoValues),
+  estado: z.string().min(1, "El estado es obligatorio"),
   fechaPostulacion: z.coerce.date(),
-  empresa: z.string().trim().min(1, "La empresa es obligatoria").max(200),
+  empresaId: z.string().min(1, "La empresa es obligatoria"),
   puesto: z.string().trim().max(200).optional().or(z.literal("")),
   urlAviso: z.string().trim().max(2000).optional().or(z.literal("")),
   cvId: z.string().optional().nullable(),
   formatoIds: z.array(z.string()).optional().default([]),
   remuneracionBruta: z.coerce.number().max(99999999, "La remuneración bruta no puede superar 99.999.999").optional().nullable(),
-  moneda: z.enum(monedaValues).optional().nullable(),
+  moneda: z.string().optional().nullable(),
   contacto: z.string().trim().max(200).optional().or(z.literal("")),
   fechaContactado: z.coerce.date().optional().nullable(),
   observaciones: z.string().trim().max(5000).optional().or(z.literal("")),
@@ -31,10 +31,10 @@ export const perfilInputSchema = z.object({
 });
 
 export const postulacionFiltersSchema = z.object({
-  estado: z.array(z.enum(estadoValues)).optional(),
+  estado: z.array(z.string()).optional(),
   plataformaId: z.array(z.string()).optional(),
   cvId: z.array(z.string()).optional(),
-  moneda: z.array(z.enum(monedaValues)).optional(),
+  moneda: z.array(z.string()).optional(),
   q: z.string().trim().optional(),
   fechaDesde: z.coerce.date().optional(),
   fechaHasta: z.coerce.date().optional(),

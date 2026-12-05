@@ -3,9 +3,6 @@ import ExcelJS from "exceljs";
 import { prisma } from "@/lib/prisma";
 import { requireApiSession } from "@/lib/auth";
 import { postulacionInclude } from "@/lib/postulaciones";
-import { ESTADO_LABELS } from "@/lib/labels";
-
-const FORMATO_COLUMNS = ["Form Web", "Postulacion Directa", "Email", "Linkedin Chat"];
 
 function formatDate(date: Date | null): string {
   if (!date) return "";
@@ -17,9 +14,10 @@ export async function GET() {
   const auth = await requireApiSession();
   if (auth.response) return auth.response;
 
-  const [postulaciones, cvs] = await Promise.all([
+  const [postulaciones, cvs, formatosCatalogo] = await Promise.all([
     prisma.postulacion.findMany({ include: postulacionInclude, orderBy: { fechaPostulacion: "desc" } }),
     prisma.cv.findMany({ orderBy: { nombre: "asc" } }),
+    prisma.formatoPostulacion.findMany({ orderBy: { nombre: "asc" } }),
   ]);
 
   const headers = [
@@ -30,7 +28,7 @@ export async function GET() {
     "Puesto",
     "URL Aviso",
     ...cvs.map((cv) => `CV - ${cv.nombre}`),
-    ...FORMATO_COLUMNS,
+    ...formatosCatalogo.map((formato) => formato.nombre),
     "Remuneración Bruta",
     "Moneda",
     "Fecha de Contacto",
@@ -50,15 +48,15 @@ export async function GET() {
     const formatos = new Set(p.formatos.map((f) => f.formato.nombre));
     sheet.addRow([
       p.plataforma.nombre,
-      ESTADO_LABELS[p.estado],
+      p.estado.nombre,
       formatDate(p.fechaPostulacion),
-      p.empresa,
+      p.empresa.nombre,
       p.puesto,
       p.urlAviso ?? "",
       ...cvs.map((cv) => (p.cvId === cv.id ? true : null)),
-      ...FORMATO_COLUMNS.map((label) => (formatos.has(label) ? true : null)),
+      ...formatosCatalogo.map((formato) => (formatos.has(formato.nombre) ? true : null)),
       p.remuneracionBruta ?? null,
-      p.moneda ?? "",
+      p.moneda?.nombre ?? "",
       formatDate(p.fechaContactado),
       p.observaciones ?? "",
     ]);

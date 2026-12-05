@@ -1,20 +1,9 @@
 import ExcelJS from "exceljs";
 import { parse as parseDate, isValid } from "date-fns";
-import { estadoValues, monedaValues } from "@/lib/validation";
-
-const FORMATO_COLUMN_LABELS = ["Form Web", "Postulacion Directa", "Email", "Linkedin Chat"];
-
-const ESTADO_BY_NORMALIZED: Record<string, (typeof estadoValues)[number]> = {
-  enviado: "ENVIADO",
-  encurso: "EN_CURSO",
-  rechazado: "RECHAZADO",
-  standby: "STANDBY",
-};
-
 export interface ParsedPostulacionRow {
   fila: number;
   plataformaNombre: string;
-  estado: (typeof estadoValues)[number];
+  estado: string;
   fechaPostulacion: Date;
   empresa: string;
   puesto: string;
@@ -22,7 +11,7 @@ export interface ParsedPostulacionRow {
   cvNombre: string | null;
   formatoNombres: string[];
   remuneracionBruta: number | null;
-  moneda: (typeof monedaValues)[number];
+  moneda: string | null;
   fechaContactado: Date | null;
   observaciones: string | null;
 }
@@ -41,17 +30,6 @@ function normalizeLabel(value: unknown): string {
   return String(value ?? "")
     .trim()
     .toLowerCase();
-}
-
-function normalizeForEstado(value: unknown): string {
-  return normalizeLabel(value).replace(/\s+/g, "");
-}
-
-function parseMoneda(value: string): (typeof monedaValues)[number] {
-  const text = normalizeLabel(value).replace(/\./g, "");
-  if (text === "usd" || text.startsWith("dolar") || text.startsWith("dólar")) return "USD";
-  if (text === "eur" || text.startsWith("euro")) return "EUR";
-  return "ARS";
 }
 
 function cellText(value: ExcelJS.CellValue): string {
@@ -148,10 +126,14 @@ function buildColumnMap(headerRow: ExcelJS.Row): ColumnMap {
   }
 
   const formatoColumns: { col: number; nombre: string }[] = [];
-  for (const label of FORMATO_COLUMN_LABELS) {
-    const col = byLabel.get(normalizeLabel(label));
-    if (col) formatoColumns.push({ col, nombre: label });
-  }
+  const remuneracionCol = remuneracionBruta ?? fechaPostulacion;
+  headerRow.eachCell({ includeEmpty: false }, (cell, colNumber) => {
+    const raw = cellText(cell.value).trim();
+    if (!raw || colNumber <= (urlAviso ?? 0)) return;
+    if (colNumber >= remuneracionCol) return;
+    if (/^cv\s*-?\s*/i.test(raw)) return;
+    formatoColumns.push({ col: colNumber, nombre: raw });
+  });
 
   // Columnas de CV: booleanas dinámicas entre "URL Aviso" y la primera columna de Formato.
   const formatoColStart = Math.min(...formatoColumns.map((f) => f.col), Infinity);
@@ -217,7 +199,7 @@ export async function parseExcelBuffer(buffer: Buffer): Promise<ParsedWorkbook> 
     const empresa = cellText(row.getCell(columns.empresa).value).trim();
     const puesto = cellText(row.getCell(columns.puesto).value).trim();
     const fechaPostulacion = cellDate(row.getCell(columns.fechaPostulacion).value);
-    const estado = ESTADO_BY_NORMALIZED[normalizeForEstado(estadoTexto)];
+    const estado = estadoTexto.trim();
 
     if (!plataformaNombre) {
       errors.push({ fila: r, motivo: "Falta la plataforma" });
@@ -253,7 +235,9 @@ export async function parseExcelBuffer(buffer: Buffer): Promise<ParsedWorkbook> 
     const remuneracionBruta = columns.remuneracionBruta
       ? cellNumber(row.getCell(columns.remuneracionBruta).value)
       : null;
-    const moneda = parseMoneda(columns.moneda ? cellText(row.getCell(columns.moneda).value) : "");
+    const moneda = columns.moneda
+      ? cellText(row.getCell(columns.moneda).value).trim() || null
+      : null;
     const fechaContactado = columns.fechaContactado ? cellDate(row.getCell(columns.fechaContactado).value) : null;
 
     const observacionesBase = columns.observaciones ? cellText(row.getCell(columns.observaciones).value).trim() : "";

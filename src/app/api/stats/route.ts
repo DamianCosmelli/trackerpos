@@ -6,15 +6,17 @@ export async function GET() {
   const auth = await requireApiSession();
   if (auth.response) return auth.response;
 
-  const [porEstado, porPlataformaRaw, plataformas, totalRegistros, totalContactado] = await Promise.all([
-    prisma.postulacion.groupBy({ by: ["estado"], _count: { _all: true } }),
+  const [porEstadoRaw, porPlataformaRaw, plataformas, estados, totalRegistros, totalContactado] = await Promise.all([
+    prisma.postulacion.groupBy({ by: ["estadoId"], _count: { _all: true } }),
     prisma.postulacion.groupBy({ by: ["plataformaId"], _count: { _all: true } }),
     prisma.plataforma.findMany(),
+    prisma.estado.findMany(),
     prisma.postulacion.count(),
     prisma.postulacion.count({ where: { fechaContactado: { not: null } } }),
   ]);
 
   const nombrePorPlataformaId = new Map(plataformas.map((p) => [p.id, p.nombre]));
+  const codigoPorEstadoId = new Map(estados.map((e) => [e.id, e.codigo]));
 
   const porPlataforma = porPlataformaRaw.map((p) => ({
     plataformaId: p.plataformaId,
@@ -23,7 +25,10 @@ export async function GET() {
   }));
 
   return NextResponse.json({
-    porEstado: porEstado.map((e) => ({ estado: e.estado, total: e._count._all })),
+    porEstado: porEstadoRaw.map((e) => ({
+      estado: codigoPorEstadoId.get(e.estadoId) as "ENVIADO" | "EN_CURSO" | "RECHAZADO" | "STANDBY",
+      total: e._count._all,
+    })),
     porPlataforma,
     totalRegistros,
     totalContactado,

@@ -3,7 +3,7 @@
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { MultiSelectFilter } from "@/components/postulaciones/multi-select-filter";
-import { ESTADO_DOT_CLASS, ESTADO_LABELS, ESTADO_OPTIONS, MONEDA_LABELS, MONEDA_OPTIONS } from "@/lib/labels";
+import { ESTADO_DOT_CLASS, ESTADO_LABELS, MONEDA_LABELS } from "@/lib/labels";
 import type { Catalogo, PostulacionFilters } from "@/lib/types";
 import { X } from "lucide-react";
 import { cn } from "cn";
@@ -13,6 +13,8 @@ interface FiltersBarProps {
   onChange: (filters: PostulacionFilters) => void;
   plataformas: Catalogo[];
   cvs: Catalogo[];
+  estados: Catalogo[];
+  monedas: Catalogo[];
   className?: string;
 }
 
@@ -26,7 +28,7 @@ const EMPTY_FILTERS: PostulacionFilters = {
   fechaHasta: "",
 };
 
-export function FiltersBar({ filters, onChange, plataformas, cvs, className }: FiltersBarProps) {
+export function FiltersBar({ filters, onChange, plataformas, cvs, estados, monedas, className }: FiltersBarProps) {
   const hasActiveFilters =
     filters.estado.length > 0 ||
     filters.plataformaId.length > 0 ||
@@ -46,7 +48,11 @@ export function FiltersBar({ filters, onChange, plataformas, cvs, className }: F
       />
       <MultiSelectFilter
         label="Estado"
-        options={ESTADO_OPTIONS.map((e) => ({ value: e, label: ESTADO_LABELS[e], dotClassName: ESTADO_DOT_CLASS[e] }))}
+        options={estados.map((e) => ({
+          value: e.codigo ?? e.nombre,
+          label: ESTADO_LABELS[(e.codigo ?? e.nombre) as keyof typeof ESTADO_LABELS] ?? e.nombre,
+          dotClassName: ESTADO_DOT_CLASS[(e.codigo ?? e.nombre) as keyof typeof ESTADO_DOT_CLASS],
+        }))}
         selected={filters.estado}
         onChange={(values) => onChange({ ...filters, estado: values as PostulacionFilters["estado"] })}
       />
@@ -64,7 +70,10 @@ export function FiltersBar({ filters, onChange, plataformas, cvs, className }: F
       />
       <MultiSelectFilter
         label="Moneda"
-        options={MONEDA_OPTIONS.map((m) => ({ value: m, label: MONEDA_LABELS[m] }))}
+        options={monedas.map((m) => ({
+          value: m.codigo ?? m.nombre,
+          label: MONEDA_LABELS[(m.codigo ?? m.nombre) as keyof typeof MONEDA_LABELS] ?? m.nombre,
+        }))}
         selected={filters.moneda}
         onChange={(values) => onChange({ ...filters, moneda: values as PostulacionFilters["moneda"] })}
       />

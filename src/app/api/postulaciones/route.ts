@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { postulacionFiltersSchema, postulacionInputSchema } from "@/lib/validation";
 import { zodErrorResponse } from "@/lib/api-helpers";
-import { buildPostulacionWhere, createPostulacion, postulacionInclude } from "@/lib/postulaciones";
+import { buildPostulacionWhere, createPostulacion, postulacionInclude, serializePostulacion } from "@/lib/postulaciones";
 import { prisma } from "@/lib/prisma";
 import { requireApiSession } from "@/lib/auth";
 
@@ -30,7 +30,7 @@ export async function GET(request: Request) {
     include: postulacionInclude,
     orderBy: { fechaPostulacion: "desc" },
   });
-  return NextResponse.json(postulaciones);
+  return NextResponse.json(postulaciones.map(serializePostulacion));
 }
 
 export async function POST(request: Request) {

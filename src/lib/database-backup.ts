@@ -12,6 +12,9 @@ const MAX_RESTORE_BYTES = 100 * 1024 * 1024;
 const RESTORE_ORDER = [
   "Plataforma",
   "Cv",
+  "Empresa",
+  "Estado",
+  "Moneda",
   "FormatoPostulacion",
   "Perfil",
   "Postulacion",

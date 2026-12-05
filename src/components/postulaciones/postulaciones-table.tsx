@@ -4,9 +4,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ESTADO_BADGE_CLASS, ESTADO_LABELS, ESTADO_OPTIONS } from "@/lib/labels";
+import { ESTADO_BADGE_CLASS, ESTADO_LABELS } from "@/lib/labels";
 import { formatFecha, formatRemuneracion } from "@/lib/format";
-import type { Estado, Postulacion } from "@/lib/types";
+import type { Catalogo, Estado, Postulacion } from "@/lib/types";
 import { ExternalLink, Pencil, Trash2 } from "lucide-react";
 import { cn } from "cn";
 
@@ -16,6 +16,7 @@ interface PostulacionesTableProps {
   onDelete: (p: Postulacion) => void;
   onRowClick: (p: Postulacion) => void;
   onChangeEstado: (p: Postulacion, estado: Estado) => void;
+  estados: Catalogo[];
 }
 
 export function PostulacionesTable({
@@ -24,6 +25,7 @@ export function PostulacionesTable({
   onDelete,
   onRowClick,
   onChangeEstado,
+  estados,
 }: PostulacionesTableProps) {
   if (postulaciones.length === 0) {
     return (
@@ -63,15 +65,15 @@ export function PostulacionesTable({
                     aria-label="Cambiar estado"
                     className={cn(
                       "h-6 gap-1 rounded-full border-transparent px-2 text-xs font-medium focus-visible:ring-2",
-                      ESTADO_BADGE_CLASS[p.estado],
+                      ESTADO_BADGE_CLASS[p.estado] ?? "bg-slate-100 text-slate-800",
                     )}
                   >
                     <SelectValue>{(v: string) => ESTADO_LABELS[v as Estado] ?? v}</SelectValue>
                   </SelectTrigger>
                   <SelectContent>
-                    {ESTADO_OPTIONS.map((e) => (
-                      <SelectItem key={e} value={e}>
-                        {ESTADO_LABELS[e]}
+                    {estados.map((e) => (
+                      <SelectItem key={e.id} value={e.codigo ?? e.nombre}>
+                        {ESTADO_LABELS[(e.codigo ?? e.nombre) as keyof typeof ESTADO_LABELS] ?? e.nombre}
                       </SelectItem>
                     ))}
                   </SelectContent>
