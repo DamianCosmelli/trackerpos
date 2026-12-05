@@ -46,12 +46,12 @@ Se relevó `odd/tasks/mejoras.md` y se auditó el código actual:
   - Aceptación: cambiar estado desde la fila persiste en DB y refresca sin recargar; filtros y conteos de estadísticas reflejan el nuevo estado; el `PATCH` completo existente sigue funcionando (regresión).
   - Evidencia: cambio de estado + recarga; verificación con /api/stats.
 
-### Fase 2 — Autenticación (S6, S7, S8) — riesgo ALTO (item 2 seguridad, item 1 datos)
+### Fase 2 — Autenticación (S6, S7, S8) — riesgo ALTO (item 2 seguridad, item 1 datos) — ✅ COMPLETADA (2026-12-05)
 
 > Prerequisito: resolver **D1** (contraseña hasheada vs recuperable) antes de implementar.
 
 - **T2.1 Modelo de usuario + migración** (S6)
-  - `prisma/schema.prisma`: modelo `Usuario` (id, username `@unique`, passwordHash, passwordUpdatedAt, createdAt). Migración nueva.
+  - `prisma/schema.prisma`: modelo `Usuario` (id, username `@unique`, passwordHash, **`sessionVersion` `Int` `@default(0)`**, createdAt). `sessionVersion` reemplaza a `passwordUpdatedAt`: al cambiar o resetear la contraseña se incrementa y toda cookie firmada con la versión anterior deja de valer. Migración nueva.
   - Bootstrap del usuario inicial vía script/env (sin contraseña en repo).
 - **T2.2 Login / logout + sesión** (S6)
   - Página `/login`; `POST /api/auth/login` (verifica hash), `POST /api/auth/logout`.
@@ -64,7 +64,7 @@ Se relevó `odd/tasks/mejoras.md` y se auditó el código actual:
   - Pantalla o modal que valide contraseña actual + nueva + confirmación; al cambiar, rotar la versión de sesión (invalidar cookies previas).
 - **T2.5 Script CLI de administración** (S8)
   - `scripts/set-password.ts` (tsx): `npx tsx scripts/set-password.ts <usuario>` → genera/nueva contraseña, la guarda hasheada y la imprime una vez. (Según D1.)
-- Env nuevas: `AUTH_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD` (solo bootstrap).
+- Env nuevas: `AUTH_SECRET` (obligatoria). El usuario se crea/resetea con el script CLI; no hay bootstrap por env.
 - Aceptación: sin cookie válida toda ruta protegida redirige/401; login/logout funcionan; cambio de contraseña invalida sesiones previas; el script actualiza la contraseña y el login con la nueva funciona.
 - Evidencia: flujo completo en navegador + (ideal) tests unitarios de hash y firma de sesión.
 
@@ -123,3 +123,4 @@ Orden recomendado: **F1 → F2 → F3 → F4** (F4 puede adelantarse/paralelizar
 - L2 (2026-12-05): verificado `mejoras.md` y auditado el código; plan por fases creado en `odd/tasks/mejoras-plan.md`; rama `feat/mejoras` creada desde `develop`. Hallazgos: no existe auth/admin/export/backup; el detalle de fila y el cambio de estado inline faltan; estadísticas sin leyenda/colores/centrado; discrepancia de runner de tests (D5); decisión D1 pendiente.
 - L3 (2026-12-05) — F1 COMPLETADA: detalle read-only al clic de fila (`postulacion-detail-dialog.tsx`, stopPropagation en acciones) y cambio de estado inline (`PATCH /api/postulaciones/[id]/estado`, `updateEstado`, Select compacto en la celda Estado con actualización optimista + revert). Refactor menor: formatters movidos a `src/lib/format.ts`. Verificación: `npm run lint` OK, `npm run build` OK, runtime navegador con datos reales: clic de fila abre el modal, cambio de estado persiste en DB y la consola queda sin errores/warnings. D1 resuelta (opción A: scrypt + script reset).
 - L4 (2026-12-05) — F4 COMPLETADA: leyenda de estado con colores (`ChartLegend`/`ChartLegendContent`), barras por plataforma con color propio (`Cell` + `PLATAFORMA_COLORS`) y valores de totales centrados (`text-center`). Verificación: lint/build OK; runtime navegador (/estadisticas): leyenda visible con 3 estados, 3 barras de colores distintos (chart-1/2/3), totales centrados, consola sin errores.
+- L5 (2026-12-05) — F2 COMPLETADA: modelo `Usuario` + migración `20261205120000_add_usuario`; `src/lib/password.ts` (scrypt + salt por contraseña, `timingSafeEqual`), `src/lib/session.ts` (HMAC-SHA256, cookie `tracker_session` con userId/sessionVersion/expiresAt), `src/lib/auth.ts` (cookie httpOnly/SameSite=Lax/Secure en prod/7 días, `getSessionUser`, `requireApiSession`), `src/proxy.ts` (protección de páginas y `/api/*` con lista pública `/login`, `/api/auth/{login,logout,session}`, `/api/health`). Rutas login/logout/session/password, `/login`, `/cuenta`, `UserMenu`, `scripts/set-password.ts` (`npm run user:set-password`). Docker: `scripts` copiado, healthcheck a `/api/health`, `AUTH_SECRET` requerido en compose; `/api/auth/session` pública (200 `{username}`) para evitar ruido 401. Verificador independiente: S6/S7/S8 MET. Correcciones aplicadas tras el verificador: open redirect en `next` (validación por origen), side-channel de tiempo en login (hash dummy siempre verificado), matcher de assets ampliado y guard `requireApiSession` en todas las rutas de datos (defensa en profundidad). Runtime verificado: sin sesión `/`→`/login?next=%2F` y API 401; login incorrecto mensaje genérico; login correcto; `/cuenta` valida contraseña actual e incrementa `sessionVersion` (token con versión vieja → 401); logout → `/login`; `/login` autenticado → `/`. lint/build OK, consola sin errores.

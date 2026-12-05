@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Space_Grotesk, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { NavLinks } from "@/components/nav-links";
+import { UserMenu } from "@/components/auth/user-menu";
 import "./globals.css";
 
 const bodyFont = Manrope({
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="flex items-center gap-5">
               <NavLinks />
             </div>
+            <UserMenu />
           </nav>
         </header>
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">{children}</main>

@@ -145,3 +145,38 @@ export async function importExcel(file: File): Promise<ImportResult> {
   const response = await fetch("/api/import", { method: "POST", body: formData });
   return handle(response);
 }
+
+export interface SessionInfo {
+  username: string;
+}
+
+export async function fetchSession(): Promise<SessionInfo | null> {
+  const body = await fetch("/api/auth/session", { cache: "no-store" }).then((r) =>
+    handle<{ username: string | null }>(r),
+  );
+  return body.username ? { username: body.username } : null;
+}
+
+export function login(username: string, password: string): Promise<SessionInfo> {
+  return fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  }).then((r) => handle<SessionInfo>(r));
+}
+
+export function logout(): Promise<void> {
+  return fetch("/api/auth/logout", { method: "POST" }).then((r) => handle<void>(r));
+}
+
+export function changePassword(data: {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}): Promise<void> {
+  return fetch("/api/auth/password", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  }).then((r) => handle<void>(r));
+}

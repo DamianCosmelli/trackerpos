@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { catalogoNombreSchema } from "@/lib/validation";
 import { zodErrorResponse } from "@/lib/api-helpers";
+import { requireApiSession } from "@/lib/auth";
 
 interface CatalogRecord {
   id: string;
@@ -19,6 +20,9 @@ function isUniqueConstraintError(error: unknown): boolean {
 
 export function catalogGet<T extends CatalogRecord>(delegate: CatalogDelegate<T>) {
   return async function GET() {
+    const auth = await requireApiSession();
+    if (auth.response) return auth.response;
+
     const items = await delegate.findMany({ orderBy: { nombre: "asc" } });
     return NextResponse.json(items);
   };
@@ -26,6 +30,9 @@ export function catalogGet<T extends CatalogRecord>(delegate: CatalogDelegate<T>
 
 export function catalogPost<T extends CatalogRecord>(delegate: CatalogDelegate<T>) {
   return async function POST(request: Request) {
+    const auth = await requireApiSession();
+    if (auth.response) return auth.response;
+
     const body = await request.json();
     const parsed = catalogoNombreSchema.safeParse(body);
     if (!parsed.success) return zodErrorResponse(parsed.error);

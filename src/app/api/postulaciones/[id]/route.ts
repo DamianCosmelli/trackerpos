@@ -3,10 +3,14 @@ import { prisma } from "@/lib/prisma";
 import { postulacionInputSchema } from "@/lib/validation";
 import { zodErrorResponse, notFoundResponse } from "@/lib/api-helpers";
 import { postulacionInclude, updatePostulacion } from "@/lib/postulaciones";
+import { requireApiSession } from "@/lib/auth";
 
 type Params = { params: Promise<{ id: string }> };
 
 export async function GET(_request: Request, { params }: Params) {
+  const auth = await requireApiSession();
+  if (auth.response) return auth.response;
+
   const { id } = await params;
   const postulacion = await prisma.postulacion.findUnique({ where: { id }, include: postulacionInclude });
   if (!postulacion) return notFoundResponse("Postulación");
@@ -14,6 +18,9 @@ export async function GET(_request: Request, { params }: Params) {
 }
 
 export async function PATCH(request: Request, { params }: Params) {
+  const auth = await requireApiSession();
+  if (auth.response) return auth.response;
+
   const { id } = await params;
   const existing = await prisma.postulacion.findUnique({ where: { id } });
   if (!existing) return notFoundResponse("Postulación");
@@ -27,6 +34,9 @@ export async function PATCH(request: Request, { params }: Params) {
 }
 
 export async function DELETE(_request: Request, { params }: Params) {
+  const auth = await requireApiSession();
+  if (auth.response) return auth.response;
+
   const { id } = await params;
   const existing = await prisma.postulacion.findUnique({ where: { id } });
   if (!existing) return notFoundResponse("Postulación");

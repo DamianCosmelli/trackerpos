@@ -3,6 +3,7 @@ import { postulacionFiltersSchema, postulacionInputSchema } from "@/lib/validati
 import { zodErrorResponse } from "@/lib/api-helpers";
 import { buildPostulacionWhere, createPostulacion, postulacionInclude } from "@/lib/postulaciones";
 import { prisma } from "@/lib/prisma";
+import { requireApiSession } from "@/lib/auth";
 
 function parseFilters(searchParams: URLSearchParams) {
   return postulacionFiltersSchema.safeParse({
@@ -17,6 +18,9 @@ function parseFilters(searchParams: URLSearchParams) {
 }
 
 export async function GET(request: Request) {
+  const auth = await requireApiSession();
+  if (auth.response) return auth.response;
+
   const { searchParams } = new URL(request.url);
   const parsed = parseFilters(searchParams);
   if (!parsed.success) return zodErrorResponse(parsed.error);
@@ -30,6 +34,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const auth = await requireApiSession();
+  if (auth.response) return auth.response;
+
   const body = await request.json();
   const parsed = postulacionInputSchema.safeParse(body);
   if (!parsed.success) return zodErrorResponse(parsed.error);

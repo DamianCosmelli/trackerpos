@@ -12,6 +12,8 @@ const LINKS = [
 export function NavLinks() {
   const pathname = usePathname();
 
+  if (pathname === "/login") return null;
+
   return (
     <>
       {LINKS.map((link) => {

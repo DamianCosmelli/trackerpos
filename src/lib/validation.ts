@@ -41,3 +41,29 @@ export const postulacionFiltersSchema = z.object({
 });
 
 export type PostulacionFilters = z.infer<typeof postulacionFiltersSchema>;
+
+export const loginSchema = z.object({
+  username: z.string().trim().min(1, "El usuario es obligatorio").max(64),
+  password: z.string().min(1, "La contraseña es obligatoria").max(200),
+});
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "La contraseña actual es obligatoria").max(200),
+    newPassword: z
+      .string()
+      .min(8, "La nueva contraseña debe tener al menos 8 caracteres")
+      .max(200, "La nueva contraseña es demasiado larga"),
+    confirmPassword: z.string().min(1, "Confirmá la nueva contraseña").max(200),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Las contraseñas nuevas no coinciden",
+    path: ["confirmPassword"],
+  })
+  .refine((data) => data.newPassword !== data.currentPassword, {
+    message: "La nueva contraseña debe ser distinta de la actual",
+    path: ["newPassword"],
+  });
+
+export type LoginInput = z.infer<typeof loginSchema>;
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;

@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { requireApiSession } from "@/lib/auth";
 
 export async function GET() {
+  const auth = await requireApiSession();
+  if (auth.response) return auth.response;
+
   const [porEstado, porPlataformaRaw, plataformas, totalRegistros, totalContactado] = await Promise.all([
     prisma.postulacion.groupBy({ by: ["estado"], _count: { _all: true } }),
     prisma.postulacion.groupBy({ by: ["plataformaId"], _count: { _all: true } }),
