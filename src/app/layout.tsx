@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="sticky top-0 z-40 border-b-2 border-primary bg-card shadow-sm">
           <nav className="mx-auto flex max-w-7xl items-center gap-8 px-6 py-4 text-sm font-medium">
             <span className="flex items-center gap-2.5 font-heading text-lg font-bold tracking-tight text-foreground">
-              <span className="size-2.5 rounded-full bg-primary" />
+              <span className="size-5 rounded-full bg-primary" />
               Tracker de Postulaciones
             </span>
             <div className="flex items-center gap-5">
