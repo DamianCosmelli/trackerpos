@@ -2,12 +2,12 @@
 
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+//import { Button } from "@/components/ui/button";
 import {
   Dialog,
-  DialogClose,
+//  DialogClose,
   DialogContent,
-  DialogFooter,
+//  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -101,9 +101,9 @@ export function PostulacionDetailDialog({ open, onOpenChange, postulacion }: Pos
           </dl>
         )}
 
-        <DialogFooter>
+        {/*<DialogFooter>
           <DialogClose render={<Button variant="outline" />}>Cerrar</DialogClose>
-        </DialogFooter>
+        </DialogFooter>*/}
       </DialogContent>
     </Dialog>
   );

@@ -46,9 +46,9 @@ export function PostulacionesTable({
             <TableHead>CV Enviado</TableHead>
             <TableHead>Formato</TableHead>
             <TableHead>Remuneración</TableHead>
-            <TableHead>Contacto</TableHead>
+            {/*<TableHead>Contacto</TableHead>*/}
             <TableHead>Fecha Contacto</TableHead>
-            <TableHead>Observaciones</TableHead>
+            {/*<TableHead>Observaciones</TableHead>*/}
             <TableHead className="text-right">Acciones</TableHead>
           </TableRow>
         </TableHeader>
@@ -92,11 +92,11 @@ export function PostulacionesTable({
                 </div>
               </TableCell>
               <TableCell className="whitespace-nowrap">{formatRemuneracion(p.remuneracionBruta, p.moneda)}</TableCell>
-              <TableCell className="whitespace-nowrap">{p.contacto || "—"}</TableCell>
+              {/*<TableCell className="whitespace-nowrap">{p.contacto || "—"}</TableCell>*/}
               <TableCell className="whitespace-nowrap">{formatFecha(p.fechaContactado)}</TableCell>
-              <TableCell className="max-w-[12rem] truncate" title={p.observaciones ?? undefined}>
+              {/*<TableCell className="max-w-[12rem] truncate" title={p.observaciones ?? undefined}>
                 {p.observaciones || "—"}
-              </TableCell>
+              </TableCell>*/}
               <TableCell className="text-right">
                 <div className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
                   {p.urlAviso && (
