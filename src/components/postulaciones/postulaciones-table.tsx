@@ -2,7 +2,7 @@
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { ESTADO_BADGE_CLASS, ESTADO_LABELS } from "@/lib/labels";
 import type { Postulacion } from "@/lib/types";
 import { ExternalLink, Pencil, Trash2 } from "lucide-react";
@@ -85,14 +85,15 @@ export function PostulacionesTable({ postulaciones, onEdit, onDelete }: Postulac
               <TableCell className="text-right">
                 <div className="flex justify-end gap-1">
                   {p.urlAviso && (
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      className="size-7"
-                      render={<a href={p.urlAviso} target="_blank" rel="noopener noreferrer" aria-label="Abrir aviso" />}
+                    <a
+                      href={p.urlAviso}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Abrir aviso"
+                      className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-7")}
                     >
                       <ExternalLink className="size-3.5" />
-                    </Button>
+                    </a>
                   )}
                   <Button size="icon" variant="ghost" className="size-7" onClick={() => onEdit(p)} aria-label="Editar">
                     <Pencil className="size-3.5" />
