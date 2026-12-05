@@ -1,0 +1,123 @@
+# Plan de mejoras por fases
+
+Objetivo: ejecutar, en fases independientes y verificables, las mejoras registradas en `odd/tasks/mejoras.md`.
+Rama de trabajo: `feat/mejoras` (creada desde `develop`). Entrega: commits por fase/unidad; PR al revisar.
+Stack: Next.js 16 (App Router, Turbopack), React 19, Prisma 7 + better-sqlite3 (SQLite), Base UI, Recharts, exceljs.
+Verificación: `npm run lint` + `npm run build` + prueba en navegador real con datos. Ver nota V1 (no hay test runner configurado).
+
+## Verificación de origen (`mejoras.md`)
+
+Se relevó `odd/tasks/mejoras.md` y se auditó el código actual:
+
+- **Lista de postulaciones**: hoy la tabla (`src/components/postulaciones/postulaciones-table.tsx`) no abre detalle al hacer clic en la fila; el estado solo se edita desde el modal (`postulacion-form-dialog.tsx`).
+- **Sesión de administración**: no existe. El botón "Importar Excel" vive hoy en la barra principal (`postulaciones-view.tsx`). No hay export a Excel ni backup/restore.
+- **Autenticación**: no existe. App single-user sin login. DB en SQLite (`DATABASE_URL="file:./dev.db"`), volumen Docker `./data:/app/data`.
+- **Estadísticas**: `src/components/stats/stats-panel.tsx` no muestra leyenda en el pie por estado, la barra por plataforma usa un único color (`var(--color-total)`), y las tarjetas de totales no centran valores.
+
+## Specs (derivadas de `mejoras.md`)
+
+- S1: al hacer clic en una fila de la lista, mostrar los datos de esa postulación en un modal **de solo lectura**.
+- S2: poder cambiar el estado directamente desde el listado, sin abrir el editor.
+- S3: mover el botón "Importar Excel" a una **sesión de administración**.
+- S4: crear botón de **exportar a Excel** en administración.
+- S5: crear botón de **descargar backup de la DB** y de **restore** en administración.
+- S6: agregar **autenticación de usuario** (sigue siendo single-user; solo capa de seguridad para hosteo, sin recupero self-service).
+- S7: **perfil de usuario** para cambiar contraseña.
+- S8: script CLI que, dado un nombre de usuario, permita obtener/resetear la contraseña; lo maneja el administrador.
+- S9: en "Recuento por estado" mostrar **leyenda de referencias** (etiqueta + color).
+- S10: en "Recuento por plataforma", **cada columna con color diferente**.
+- S11: en las tarjetas "Total de registros", "Total contactado" y "% contactado", **valores centrados**.
+
+## Fases y tareas
+
+### Fase 1 — Lista de postulaciones (S1, S2) — riesgo bajo
+
+- **T1.1 Detalle de solo lectura al clic de fila** (S1)
+  - Nuevo `src/components/postulaciones/postulacion-detail-dialog.tsx` (reutiliza `Dialog`).
+  - En `postulaciones-table.tsx`: `onRowClick` en `TableRow`; en la celda de acciones y en el link "Abrir aviso" llamar `event.stopPropagation()` para no abrir el detalle.
+  - En `postulaciones-view.tsx`: estado `detail` (postulación seleccionada) + dialog.
+  - Aceptación: clic en cualquier fila abre modal con todos los campos en modo lectura; clic en Editar/Eliminar/Abrir aviso no abre el detalle; cierra con Escape y botón.
+  - Evidencia: navegador real, fila con y sin `urlAviso`.
+
+- **T1.2 Cambio de estado inline en el listado** (S2)
+  - Endpoint liviano nuevo `PATCH /api/postulaciones/[id]/estado` con zod `{ estado }` (evita exigir el payload completo del `PATCH` actual).
+  - `src/lib/api-client.ts`: `updateEstado(id, estado)`.
+  - Celda Estado: control compacto (Select/`Badge` desplegable) que persiste y actualiza la fila de forma optimista con `toast`.
+  - Aceptación: cambiar estado desde la fila persiste en DB y refresca sin recargar; filtros y conteos de estadísticas reflejan el nuevo estado; el `PATCH` completo existente sigue funcionando (regresión).
+  - Evidencia: cambio de estado + recarga; verificación con /api/stats.
+
+### Fase 2 — Autenticación (S6, S7, S8) — riesgo ALTO (item 2 seguridad, item 1 datos)
+
+> Prerequisito: resolver **D1** (contraseña hasheada vs recuperable) antes de implementar.
+
+- **T2.1 Modelo de usuario + migración** (S6)
+  - `prisma/schema.prisma`: modelo `Usuario` (id, username `@unique`, passwordHash, passwordUpdatedAt, createdAt). Migración nueva.
+  - Bootstrap del usuario inicial vía script/env (sin contraseña en repo).
+- **T2.2 Login / logout + sesión** (S6)
+  - Página `/login`; `POST /api/auth/login` (verifica hash), `POST /api/auth/logout`.
+  - Cookie httpOnly, `SameSite=Lax`, `Secure` en prod, firmada (HMAC-SHA256 con `AUTH_SECRET`) y con expiración.
+  - Hash con `scrypt` de Node (`crypto`) para **no agregar dependencias**.
+- **T2.3 Protección de rutas** (S6)
+  - Middleware/proxy que exija sesión válida en páginas y APIs, excepto `/login` y assets. API sin sesión → 401; páginas → redirect a `/login`.
+  - Leer `node_modules/next/dist/docs/` (convención de middleware/proxy en Next 16) antes de implementar.
+- **T2.4 Perfil / cambio de contraseña** (S7)
+  - Pantalla o modal que valide contraseña actual + nueva + confirmación; al cambiar, rotar la versión de sesión (invalidar cookies previas).
+- **T2.5 Script CLI de administración** (S8)
+  - `scripts/set-password.ts` (tsx): `npx tsx scripts/set-password.ts <usuario>` → genera/nueva contraseña, la guarda hasheada y la imprime una vez. (Según D1.)
+- Env nuevas: `AUTH_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD` (solo bootstrap).
+- Aceptación: sin cookie válida toda ruta protegida redirige/401; login/logout funcionan; cambio de contraseña invalida sesiones previas; el script actualiza la contraseña y el login con la nueva funciona.
+- Evidencia: flujo completo en navegador + (ideal) tests unitarios de hash y firma de sesión.
+
+### Fase 3 — Sesión de administración (S3, S4, S5) — riesgo ALTO (item 1 datos, item 2 seguridad, item 5 entorno)
+
+> Prerequisito: Fase 2 (auth) completa.
+
+- **T3.1 Página `/admin` protegida + link en nav** (S3)
+  - Ruta `src/app/admin/page.tsx`; link en `nav-links.tsx` solo con sesión.
+- **T3.2 Mover "Importar Excel"** (S3)
+  - Quitar `ImportButton` de `postulaciones-view.tsx`; colocarlo en `/admin`.
+- **T3.3 Export a Excel** (S4)
+  - `GET /api/admin/export` con `exceljs`, columnas equivalentes al formato de import (para que el archivo sea releíble). Botón de descarga en `/admin`.
+- **T3.4 Backup de DB** (S5)
+  - `GET /api/admin/backup`: copia consistente del SQLite (resolver ruta desde `DATABASE_URL` `file:...`; preferir `VACUUM INTO` o copia con la conexión controlada) y descarga `.db`.
+- **T3.5 Restore de DB** (S5)
+  - `POST /api/admin/restore` (multipart `.db`): validar cabecera SQLite, guardar backup de seguridad previo, reemplazar la DB y reabrir/avisar reinicio. Documentar el comportamiento elegido.
+- Aceptación: import/export/backup/restore operan desde `/admin` y requieren sesión; export genera un archivo que el import puede releer; restore deja la app operativa (o documenta reinicio requerido).
+- Evidencia: ciclo backup → modificar datos → restore → datos restaurados; export → import del mismo archivo.
+
+### Fase 4 — Estadísticas (S9, S10, S11) — riesgo bajo
+
+- **T4.1 Leyenda en recuento por estado** (S9): `Legend` de Recharts o lista de referencias (label + color) derivada del `ChartConfig`.
+- **T4.2 Color por columna en recuento por plataforma** (S10): `<Cell fill={palette[i]}>` por barra; tooltip coherente.
+- **T4.3 Centrar valores de totales** (S11): `text-center` en `CardHeader`/`CardTitle` de las tres tarjetas.
+- Aceptación: leyenda muestra estado+color correctos; cada plataforma tiene color distinto y coincide con su barra; valores centrados en desktop y mobile.
+- Independiente: puede ejecutarse en paralelo a Fases 2/3.
+
+## Orden y dependencias
+
+- S1, S2 → sin dependencias.
+- S6, S7, S8 → sin dependencias.
+- S3, S4, S5 → dependen de S6 (auth).
+- S9, S10, S11 → sin dependencias.
+
+Orden recomendado: **F1 → F2 → F3 → F4** (F4 puede adelantarse/paralelizarse).
+
+## Decisiones y supuestos
+
+- **D1 (crítica, seguridad) — pendiente de confirmación**: el pedido dice "script que devuelva la contraseña". Guardar la contraseña de forma recuperable es una vulnerabilidad (cualquiera con lectura de la DB o del script obtiene la clave). Recomendación: guardar hash `scrypt` y que el script **resetee** a una nueva contraseña que imprime una vez. Si se exige recuperación exacta, documentar el riesgo aceptado.
+- **D2**: el export replica las columnas del import (asumido).
+- **D3**: "administrador" = el único usuario autenticado; no se agrega rol separado (asumido por single-user S4).
+- **D4**: restore puede requerir reinicio del contenedor para reabrir SQLite (asumido; documentar).
+- **D5 (verificación)**: `odd/tasks/postulaciones-tracker.md` menciona Vitest (`npm test`), pero `package.json` **no** tiene script `test` ni dependencia `vitest`. Verificación actual = lint + build + navegador. Recomendación: agregar Vitest antes de F2 para cubrir hash de contraseña, firma de sesión y validación de backup.
+
+## Verificación por fase
+
+- `npm run lint` — sin errores.
+- `npm run build` — compila + TypeScript OK.
+- Navegador real (dev server) con datos: recorrer el flujo de la fase y confirmar consola sin errores/warnings.
+- F2/F3: tests unitarios (si se agrega Vitest) para hash, sesión y backup/restore.
+
+## Log
+
+- L1: pedido original (verbatim): "ahora verifica el archivo mejoras.md de la carpeta odd/tasks/ Organiza un plan en fases registralo en la carpeta odd/tasks/. Crea una nueva rama de trabajo a partir de develop para ejecutarlo."
+- L2 (2026-12-05): verificado `mejoras.md` y auditado el código; plan por fases creado en `odd/tasks/mejoras-plan.md`; rama `feat/mejoras` creada desde `develop`. Hallazgos: no existe auth/admin/export/backup; el detalle de fila y el cambio de estado inline faltan; estadísticas sin leyenda/colores/centrado; discrepancia de runner de tests (D5); decisión D1 pendiente.
