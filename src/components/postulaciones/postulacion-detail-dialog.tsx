@@ -24,9 +24,9 @@ interface PostulacionDetailDialogProps {
 
 function Field({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   return (
-    <div className={cn("space-y-1", className)}>
-      <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</dt>
-      <dd className="text-sm">{children}</dd>
+    <div className={cn("space-y-1.5", className)}>
+      <dt className="text-sm leading-none font-medium text-foreground">{label}</dt>
+      <dd className="rounded-md bg-muted px-3 py-2 text-sm">{children}</dd>
     </div>
   );
 }
@@ -34,26 +34,25 @@ function Field({ label, children, className }: { label: string; children: ReactN
 export function PostulacionDetailDialog({ open, onOpenChange, postulacion }: PostulacionDetailDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] w-full overflow-y-auto sm:max-w-3xl">
+      <DialogContent className="max-h-[90vh] w-full overflow-y-auto sm:max-w-5xl">
         <DialogHeader>
           <DialogTitle>Detalle de postulación</DialogTitle>
         </DialogHeader>
 
         {postulacion && (
-          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Field label="Empresa">
-              <span className="font-medium">{postulacion.empresa}</span>
-            </Field>
-            <Field label="Puesto">{postulacion.puesto || "—"}</Field>
-
+          <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
             <Field label="Plataforma">{postulacion.plataforma.nombre}</Field>
             <Field label="Estado">
               <Badge className={cn("font-normal", ESTADO_BADGE_CLASS[postulacion.estado])}>
                 {ESTADO_LABELS[postulacion.estado]}
               </Badge>
             </Field>
-
             <Field label="Fecha de Postulación">{formatFecha(postulacion.fechaPostulacion)}</Field>
+
+            <Field label="Empresa">
+              <span className="font-medium">{postulacion.empresa}</span>
+            </Field>
+            <Field label="Puesto">{postulacion.puesto || "—"}</Field>
             <Field label="URL Aviso">
               {postulacion.urlAviso ? (
                 <a
@@ -69,6 +68,12 @@ export function PostulacionDetailDialog({ open, onOpenChange, postulacion }: Pos
               )}
             </Field>
 
+            <Field label="Remuneración Bruta">
+              {formatRemuneracion(postulacion.remuneracionBruta, null)}
+            </Field>
+            <Field label="Moneda">
+              {postulacion.moneda ? MONEDA_LABELS[postulacion.moneda] : "—"}
+            </Field>
             <Field label="CV Enviado">{postulacion.cv?.nombre ?? "—"}</Field>
             <Field label="Formato">
               {postulacion.formatos.length === 0 ? (
@@ -83,19 +88,11 @@ export function PostulacionDetailDialog({ open, onOpenChange, postulacion }: Pos
                 </span>
               )}
             </Field>
-
-            <Field label="Remuneración">
-              {formatRemuneracion(postulacion.remuneracionBruta, postulacion.moneda)}
-              {postulacion.remuneracionBruta !== null && postulacion.moneda
-                ? ` (${MONEDA_LABELS[postulacion.moneda]})`
-                : ""}
-            </Field>
             <Field label="Contacto">{postulacion.contacto || "—"}</Field>
-
             <Field label="Fecha Contactado">{formatFecha(postulacion.fechaContactado)}</Field>
             <Field label="Última actualización">{formatFecha(postulacion.updatedAt)}</Field>
 
-            <Field label="Observaciones" className="sm:col-span-2">
+            <Field label="Observaciones" className="col-span-full">
               <span className="whitespace-pre-wrap">{postulacion.observaciones || "—"}</span>
             </Field>
           </dl>
