@@ -110,6 +110,18 @@ Entrega: `ask-on-risk` | Verificación: `next build` con `output: 'export'`, `ts
   - Se documenta que sin `dev.db` local no se puede regenerar el snapshot y que el JSON commiteado es la fuente de la demo.
 - Verificación: revisión visual; seguir el README en un clon limpio.
 
+### S8 — Datos sintéticos para la demo
+- Pedido: "puedo generar datos manualmente? para hacer mas atractivo las estadisticas" y "hacelo con variedad de empresas (inventa si necesitas), EN tipo de CV, pone CV Lider, CV Dev, CV DVops, CV Backend" y "No dejes campos vacios en la postulacion."
+- Alcance: `scripts/generate-demo-data.ts` (`npm run demo:data`) que parte de `seed.json`, conserva las postulaciones reales, rellena sus campos vacíos y agrega 21 postulaciones sintéticas deterministas distribuidas por estado, plataforma, CV, moneda y mes.
+- Criterios de aceptación:
+  - El catálogo de CV queda en `CV Lider`, `CV Dev`, `CV DevOps` (corrige el typo "DVops") y `CV Backend`.
+  - Empresas nuevas inventadas; los catálogos existentes se conservan.
+  - Ninguna postulación deja vacíos `puesto`, `contacto`, `observaciones`, `urlAviso`, `cv`, `formatos`, `remuneracionBruta` ni `moneda`.
+  - `fechaContactado` se omite solo en parte de las `ENVIADO`, para que el KPI "% contactado" no quede en 100 %.
+  - Todas las referencias (`plataformaId`, `estadoId`, `empresaId`, `cvId`, `monedaId`, `formatoId`) existen en sus catálogos.
+  - El script es idempotente: los ids generados llevan prefijo `demo-` y se reemplazan en cada corrida.
+- Verificación: validación de referencias y campos vacíos sobre el JSON; correr el script dos veces y comparar el hash; build; revisar la tabla y el panel de estadísticas en el navegador.
+
 ## Tareas
 
 - T1 — S1 — Crear ramas `preview` y `demo` desde `feat/vps_hosting` — ruta: inline — estado: hecho (ramas locales; push a cargo del usuario) — riesgo: none — sin dependencias.
@@ -119,6 +131,7 @@ Entrega: `ask-on-risk` | Verificación: `next build` con `output: 'export'`, `ts
 - T5 — S5 — Podar API, auth, admin, prisma, scripts server-only y artefactos Docker/VPS — ruta: inline — estado: hecho — evidencia: build en clon simulado sin `.env` ni `src/generated/prisma`; `grep` sin imports server-only; `out/api` ausente — riesgo: item 3 (elimina la superficie de API en la rama demo) — depende de T2 y T4.
 - T6 — S6 — Crear `.github/workflows/deploy-demo.yml` — ruta: inline — estado: hecho (archivo creado; ejecución pendiente del push) — riesgo: item 5 (CI y publicación) — depende de T2.
 - T7 — S7 — Banner de demo y README — ruta: inline — estado: hecho — evidencia: banner visible y README reescrito para la demo — riesgo: none — depende de T5 y T6.
+- T8 — S8 — Datos sintéticos (`generate-demo-data.ts`) — ruta: inline — estado: hecho — evidencia: 25 postulaciones (4 reales enriquecidas + 21 sintéticas); 0 campos vacíos salvo `fechaContactado` en 10; referencias válidas 0 inválidas; ejecución idempotente (hash estable); 60.0 % contactado; filtro por CV DevOps devuelve 6 filas; build y navegador sin errores — riesgo: none — depende de T4.
 
 ## Dependencias
 
@@ -163,3 +176,6 @@ Entrega: `ask-on-risk` | Verificación: `next build` con `output: 'export'`, `ts
 - L12 — T5 evidencia: eliminados `src/app/api/**`, `src/proxy.ts`, login/cuenta/admin, componentes de auth/admin/import, 11 módulos server-only, `prisma/`, `prisma.config.ts`, `scripts/set-password.ts` y artefactos Docker/VPS. Build en clon simulado sin `.env` ni `src/generated/prisma`: OK. `eslint`: sin hallazgos.
 - L13 — T6/T7 evidencia: workflow con `push` a `demo` + `workflow_dispatch`, Node 22, `NEXT_PUBLIC_BASE_PATH=/trackerpos`, `peaceiris/actions-gh-pages@v4`, `contents: write` y `concurrency`. Banner de demo visible. README reescrito para la demo (snapshot, build, Pages, límites).
 - L14 — Corrección detectada en verificación: `partialPrefetching` desactivado hacía que el prefetch de `/estadisticas` pidiera `__next.estadisticas.__PAGE__.txt` (inexistente en el export) y registrara un 404. Se agregó `prefetch={false}` en `nav-links.tsx`; consola limpia y navegación cliente verificada (marcador de sesión sobrevive).
+- L15 — Pedido: "puedo generar datos manualmente? para hacer mas atractivo las estadisticas" y "Vamos por la B, hacelo con variedad de empresas (inventa si necesitas), EN tipo de CV, pone CV Lider, CV Dev, CV DVops, CV Backend." y "No dejes campos vacios en la postulacion." Se corrige "DVops" a "CV DevOps" y se avisa. Se decide llenar `fechaContactado` en todo menos 10 de las `ENVIADO` para que el KPI no quede fijo en 100 %; la selección vive en la constante `CONTACTED_ENVIADO_INDEXES`.
+- L16 — T8 evidencia: `scripts/generate-demo-data.ts` + `npm run demo:data`. Resultado: 25 postulaciones (4 reales enriquecidas + 21 sintéticas); estados ENVIADO 12 / RECHAZADO 5 / EN_CURSO 5 / STANDBY 3; plataformas Linkedin 9, EmpleosIT 4, ZonaJobs 3, Indeed 3, Glassdoor 2, Bumeran 2, Computrabajo 1, Consultora 1; CVs Dev 7, Lider 6, Backend 6, DevOps 6; 15/25 contactadas (60.0 %). Validación: 0 campos vacíos (salvo `fechaContactado` en 10), 0 referencias inválidas, ids únicos, idempotente (hash estable en dos corridas). `eslint` limpio y build OK.
+- L17 — Defecto detectado en verificación visual: con 8 plataformas el `BarChart` de `stats-panel.tsx` mostraba 8 barras pero solo 7 etiquetas (Glassdoor sin nombre) y "Computrabajo" cortada en el borde, porque recharts usa `interval="preserveEnd"` por defecto. Se forzó `interval={0}`, `angle={-35}`, `height={64}` y `margin.left={44}`; captura confirma las 8 etiquetas completas.

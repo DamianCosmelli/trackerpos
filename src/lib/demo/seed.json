@@ -19,18 +19,48 @@
       "id": "cmx97q21i0000lxmqc2u4luhq",
       "nombre": "Linkedin",
       "createdAt": "2026-12-04T16:43:15.798+00:00"
+    },
+    {
+      "id": "plataforma-zonajobs",
+      "nombre": "ZonaJobs",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "plataforma-bumeran",
+      "nombre": "Bumeran",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "plataforma-glassdoor",
+      "nombre": "Glassdoor",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "plataforma-computrabajo",
+      "nombre": "Computrabajo",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
     }
   ],
   "cvs": [
     {
-      "id": "cmxa6urqf0000lkebpsba7p51",
-      "nombre": "CV Delivery",
-      "createdAt": "2026-12-05T09:06:42.279+00:00"
-    },
-    {
       "id": "cmx9w2d390000p8eb1do7270w",
       "nombre": "CV Lider",
       "createdAt": "2026-12-05T04:04:40.774+00:00"
+    },
+    {
+      "id": "cv-cv-dev",
+      "nombre": "CV Dev",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "cv-cv-devops",
+      "nombre": "CV DevOps",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "cv-cv-backend",
+      "nombre": "CV Backend",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
     }
   ],
   "formatos": [
@@ -75,6 +105,76 @@
       "id": "empresa-C3AB8CF438DFCDDE2C87145D6E8F8B84",
       "nombre": "Midas Consultores",
       "createdAt": "2026-12-05 08:34:17"
+    },
+    {
+      "id": "empresa-nexo-data",
+      "nombre": "Nexo Data",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-delta-software",
+      "nombre": "Delta Software",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-bluewave-labs",
+      "nombre": "Bluewave Labs",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-cobre-digital",
+      "nombre": "Cobre Digital",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-andina-tech",
+      "nombre": "Andina Tech",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-marea-systems",
+      "nombre": "Marea Systems",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-pampa-analytics",
+      "nombre": "Pampa Analytics",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-ruta-norte-it",
+      "nombre": "Ruta Norte IT",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-orbis-cloud",
+      "nombre": "Orbis Cloud",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-lumen-datos",
+      "nombre": "Lumen Datos",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-talca-solutions",
+      "nombre": "Talca Solutions",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-vertex-seguros",
+      "nombre": "Vertex Seguros",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-rio-claro-logistica",
+      "nombre": "Río Claro Logística",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
+    },
+    {
+      "id": "empresa-horizonte-salud",
+      "nombre": "Horizonte Salud",
+      "createdAt": "2026-01-05T09:00:00.000+00:00"
     }
   ],
   "estados": [
@@ -130,6 +230,470 @@
   },
   "postulaciones": [
     {
+      "id": "demo-011",
+      "plataformaId": "cmx97q2210002lxmq0rwrmfxv",
+      "plataforma": {
+        "id": "cmx97q2210002lxmq0rwrmfxv",
+        "nombre": "EmpleosIT",
+        "createdAt": "2026-12-04T16:43:15.817+00:00"
+      },
+      "estadoId": "estado-enviado",
+      "estado": "ENVIADO",
+      "fechaPostulacion": "2026-11-07T00:00:00.000+00:00",
+      "empresaId": "empresa-talca-solutions",
+      "empresa": "Talca Solutions",
+      "puesto": "Desarrollador .NET",
+      "urlAviso": "https://example.com/ofertas/talca-solutions-desarrollador-net",
+      "cvId": "cmx9w2d390000p8eb1do7270w",
+      "cv": {
+        "id": "cmx9w2d390000p8eb1do7270w",
+        "nombre": "CV Lider",
+        "createdAt": "2026-12-05T04:04:40.774+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22t0006lxmqghpq3rue",
+          "formato": {
+            "id": "cmx97q22t0006lxmqghpq3rue",
+            "nombre": "Linkedin Chat",
+            "createdAt": "2026-12-04T16:43:15.845+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 1200000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Marina Duarte",
+      "fechaContactado": null,
+      "observaciones": "A la espera de respuesta",
+      "createdAt": "2026-11-07T09:00:00.000+00:00",
+      "updatedAt": "2026-11-07T06:00:00.000+00:00"
+    },
+    {
+      "id": "demo-021",
+      "plataformaId": "plataforma-computrabajo",
+      "plataforma": {
+        "id": "plataforma-computrabajo",
+        "nombre": "Computrabajo",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "estadoId": "estado-enviado",
+      "estado": "ENVIADO",
+      "fechaPostulacion": "2026-10-12T00:00:00.000+00:00",
+      "empresaId": "empresa-pampa-analytics",
+      "empresa": "Pampa Analytics",
+      "puesto": "Especialista en Seguridad",
+      "urlAviso": "https://example.com/ofertas/pampa-analytics-especialista-en-seguridad",
+      "cvId": "cv-cv-dev",
+      "cv": {
+        "id": "cv-cv-dev",
+        "nombre": "CV Dev",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22n0005lxmqabqynj3d",
+          "formato": {
+            "id": "cmx97q22n0005lxmqabqynj3d",
+            "nombre": "Email",
+            "createdAt": "2026-12-04T16:43:15.840+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2500,
+      "monedaId": "moneda-usd",
+      "moneda": "USD",
+      "contacto": "Marina Duarte",
+      "fechaContactado": null,
+      "observaciones": "Postulación reciente",
+      "createdAt": "2026-10-12T09:00:00.000+00:00",
+      "updatedAt": "2026-10-12T06:00:00.000+00:00"
+    },
+    {
+      "id": "demo-010",
+      "plataformaId": "cmx97q21i0000lxmqc2u4luhq",
+      "plataforma": {
+        "id": "cmx97q21i0000lxmqc2u4luhq",
+        "nombre": "Linkedin",
+        "createdAt": "2026-12-04T16:43:15.798+00:00"
+      },
+      "estadoId": "estado-rechazado",
+      "estado": "RECHAZADO",
+      "fechaPostulacion": "2026-10-04T00:00:00.000+00:00",
+      "empresaId": "empresa-lumen-datos",
+      "empresa": "Lumen Datos",
+      "puesto": "Arquitecto de Software",
+      "urlAviso": "https://example.com/ofertas/lumen-datos-arquitecto-de-software",
+      "cvId": "cv-cv-backend",
+      "cv": {
+        "id": "cv-cv-backend",
+        "nombre": "CV Backend",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q2290003lxmq122p5ykj",
+          "formato": {
+            "id": "cmx97q2290003lxmq122p5ykj",
+            "nombre": "Formulario Web",
+            "createdAt": "2026-12-04T16:43:15.825+00:00"
+          }
+        },
+        {
+          "formatoId": "cmx97q22t0006lxmqghpq3rue",
+          "formato": {
+            "id": "cmx97q22t0006lxmqghpq3rue",
+            "nombre": "Linkedin Chat",
+            "createdAt": "2026-12-04T16:43:15.845+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2865000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Federico Sarmiento",
+      "fechaContactado": "2026-10-08T00:00:00.000+00:00",
+      "observaciones": "Pidieron el CV actualizado",
+      "createdAt": "2026-10-04T09:00:00.000+00:00",
+      "updatedAt": "2026-10-08T18:00:00.000+00:00"
+    },
+    {
+      "id": "demo-009",
+      "plataformaId": "plataforma-glassdoor",
+      "plataforma": {
+        "id": "plataforma-glassdoor",
+        "nombre": "Glassdoor",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "estadoId": "estado-enviado",
+      "estado": "ENVIADO",
+      "fechaPostulacion": "2026-09-26T00:00:00.000+00:00",
+      "empresaId": "empresa-orbis-cloud",
+      "empresa": "Orbis Cloud",
+      "puesto": "Analista Funcional",
+      "urlAviso": "https://example.com/ofertas/orbis-cloud-analista-funcional",
+      "cvId": "cv-cv-dev",
+      "cv": {
+        "id": "cv-cv-dev",
+        "nombre": "CV Dev",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22n0005lxmqabqynj3d",
+          "formato": {
+            "id": "cmx97q22n0005lxmqabqynj3d",
+            "nombre": "Email",
+            "createdAt": "2026-12-04T16:43:15.840+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2800,
+      "monedaId": "moneda-eur",
+      "moneda": "EUR",
+      "contacto": "Agustina Coria",
+      "fechaContactado": null,
+      "observaciones": "Postulación reciente",
+      "createdAt": "2026-09-26T09:00:00.000+00:00",
+      "updatedAt": "2026-09-26T06:00:00.000+00:00"
+    },
+    {
+      "id": "demo-020",
+      "plataformaId": "plataforma-zonajobs",
+      "plataforma": {
+        "id": "plataforma-zonajobs",
+        "nombre": "ZonaJobs",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "estadoId": "estado-en-curso",
+      "estado": "EN_CURSO",
+      "fechaPostulacion": "2026-09-09T00:00:00.000+00:00",
+      "empresaId": "empresa-marea-systems",
+      "empresa": "Marea Systems",
+      "puesto": "Backend Python",
+      "urlAviso": "https://example.com/ofertas/marea-systems-backend-python",
+      "cvId": "cmx9w2d390000p8eb1do7270w",
+      "cv": {
+        "id": "cmx9w2d390000p8eb1do7270w",
+        "nombre": "CV Lider",
+        "createdAt": "2026-12-05T04:04:40.774+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22g0004lxmqg4l439js",
+          "formato": {
+            "id": "cmx97q22g0004lxmqg4l439js",
+            "nombre": "Postulacion Directa",
+            "createdAt": "2026-12-04T16:43:15.832+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2865000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Federico Sarmiento",
+      "fechaContactado": "2026-09-15T00:00:00.000+00:00",
+      "observaciones": "Pidieron el CV actualizado",
+      "createdAt": "2026-09-09T09:00:00.000+00:00",
+      "updatedAt": "2026-09-15T18:00:00.000+00:00"
+    },
+    {
+      "id": "demo-008",
+      "plataformaId": "cmx97q21i0000lxmqc2u4luhq",
+      "plataforma": {
+        "id": "cmx97q21i0000lxmqc2u4luhq",
+        "nombre": "Linkedin",
+        "createdAt": "2026-12-04T16:43:15.798+00:00"
+      },
+      "estadoId": "estado-en-curso",
+      "estado": "EN_CURSO",
+      "fechaPostulacion": "2026-08-23T00:00:00.000+00:00",
+      "empresaId": "empresa-ruta-norte-it",
+      "empresa": "Ruta Norte IT",
+      "puesto": "Backend Java",
+      "urlAviso": "https://example.com/ofertas/ruta-norte-it-backend-java",
+      "cvId": "cv-cv-devops",
+      "cv": {
+        "id": "cv-cv-devops",
+        "nombre": "CV DevOps",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22g0004lxmqg4l439js",
+          "formato": {
+            "id": "cmx97q22g0004lxmqg4l439js",
+            "nombre": "Postulacion Directa",
+            "createdAt": "2026-12-04T16:43:15.832+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2495000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Julián Merlo",
+      "fechaContactado": "2026-09-02T00:00:00.000+00:00",
+      "observaciones": "Segunda entrevista agendada",
+      "createdAt": "2026-08-23T09:00:00.000+00:00",
+      "updatedAt": "2026-09-02T18:00:00.000+00:00"
+    },
+    {
+      "id": "demo-019",
+      "plataformaId": "plataforma-bumeran",
+      "plataforma": {
+        "id": "plataforma-bumeran",
+        "nombre": "Bumeran",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "estadoId": "estado-enviado",
+      "estado": "ENVIADO",
+      "fechaPostulacion": "2026-08-06T00:00:00.000+00:00",
+      "empresaId": "empresa-andina-tech",
+      "empresa": "Andina Tech",
+      "puesto": "Full Stack Developer",
+      "urlAviso": "https://example.com/ofertas/andina-tech-full-stack-developer",
+      "cvId": "cv-cv-devops",
+      "cv": {
+        "id": "cv-cv-devops",
+        "nombre": "CV DevOps",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22t0006lxmqghpq3rue",
+          "formato": {
+            "id": "cmx97q22t0006lxmqghpq3rue",
+            "nombre": "Linkedin Chat",
+            "createdAt": "2026-12-04T16:43:15.845+00:00"
+          }
+        },
+        {
+          "formatoId": "cmx97q22g0004lxmqg4l439js",
+          "formato": {
+            "id": "cmx97q22g0004lxmqg4l439js",
+            "nombre": "Postulacion Directa",
+            "createdAt": "2026-12-04T16:43:15.832+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2680000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Agustina Coria",
+      "fechaContactado": null,
+      "observaciones": "Enviada, sin respuesta todavía",
+      "createdAt": "2026-08-06T09:00:00.000+00:00",
+      "updatedAt": "2026-08-06T06:00:00.000+00:00"
+    },
+    {
+      "id": "demo-007",
+      "plataformaId": "plataforma-bumeran",
+      "plataforma": {
+        "id": "plataforma-bumeran",
+        "nombre": "Bumeran",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "estadoId": "estado-enviado",
+      "estado": "ENVIADO",
+      "fechaPostulacion": "2026-07-20T00:00:00.000+00:00",
+      "empresaId": "empresa-pampa-analytics",
+      "empresa": "Pampa Analytics",
+      "puesto": "Ingeniero de Datos",
+      "urlAviso": "https://example.com/ofertas/pampa-analytics-ingeniero-de-datos",
+      "cvId": "cv-cv-dev",
+      "cv": {
+        "id": "cv-cv-dev",
+        "nombre": "CV Dev",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22t0006lxmqghpq3rue",
+          "formato": {
+            "id": "cmx97q22t0006lxmqghpq3rue",
+            "nombre": "Linkedin Chat",
+            "createdAt": "2026-12-04T16:43:15.845+00:00"
+          }
+        },
+        {
+          "formatoId": "cmx97q22g0004lxmqg4l439js",
+          "formato": {
+            "id": "cmx97q22g0004lxmqg4l439js",
+            "nombre": "Postulacion Directa",
+            "createdAt": "2026-12-04T16:43:15.832+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2310000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Valentina Sosa",
+      "fechaContactado": null,
+      "observaciones": "Enviada, sin respuesta todavía",
+      "createdAt": "2026-07-20T09:00:00.000+00:00",
+      "updatedAt": "2026-07-20T06:00:00.000+00:00"
+    },
+    {
+      "id": "demo-018",
+      "plataformaId": "cmx97q21s0001lxmqricirqf6",
+      "plataforma": {
+        "id": "cmx97q21s0001lxmqricirqf6",
+        "nombre": "Indeed",
+        "createdAt": "2026-12-04T16:43:15.808+00:00"
+      },
+      "estadoId": "estado-rechazado",
+      "estado": "RECHAZADO",
+      "fechaPostulacion": "2026-07-03T00:00:00.000+00:00",
+      "empresaId": "empresa-cobre-digital",
+      "empresa": "Cobre Digital",
+      "puesto": "Cloud Engineer",
+      "urlAviso": "https://example.com/ofertas/cobre-digital-cloud-engineer",
+      "cvId": "cv-cv-backend",
+      "cv": {
+        "id": "cv-cv-backend",
+        "nombre": "CV Backend",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q2290003lxmq122p5ykj",
+          "formato": {
+            "id": "cmx97q2290003lxmq122p5ykj",
+            "nombre": "Formulario Web",
+            "createdAt": "2026-12-04T16:43:15.825+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2495000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Julián Merlo",
+      "fechaContactado": "2026-07-07T00:00:00.000+00:00",
+      "observaciones": "Segunda entrevista agendada",
+      "createdAt": "2026-07-03T09:00:00.000+00:00",
+      "updatedAt": "2026-07-07T18:00:00.000+00:00"
+    },
+    {
+      "id": "demo-017",
+      "plataformaId": "cmx97q2210002lxmq0rwrmfxv",
+      "plataforma": {
+        "id": "cmx97q2210002lxmq0rwrmfxv",
+        "nombre": "EmpleosIT",
+        "createdAt": "2026-12-04T16:43:15.817+00:00"
+      },
+      "estadoId": "estado-enviado",
+      "estado": "ENVIADO",
+      "fechaPostulacion": "2026-06-25T00:00:00.000+00:00",
+      "empresaId": "empresa-bluewave-labs",
+      "empresa": "Bluewave Labs",
+      "puesto": "Desarrollador Mobile",
+      "urlAviso": "https://example.com/ofertas/bluewave-labs-desarrollador-mobile",
+      "cvId": "cv-cv-dev",
+      "cv": {
+        "id": "cv-cv-dev",
+        "nombre": "CV Dev",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22n0005lxmqabqynj3d",
+          "formato": {
+            "id": "cmx97q22n0005lxmqabqynj3d",
+            "nombre": "Email",
+            "createdAt": "2026-12-04T16:43:15.840+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2310000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Valentina Sosa",
+      "fechaContactado": null,
+      "observaciones": "A la espera de respuesta",
+      "createdAt": "2026-06-25T09:00:00.000+00:00",
+      "updatedAt": "2026-06-25T06:00:00.000+00:00"
+    },
+    {
+      "id": "demo-006",
+      "plataformaId": "cmx97q21i0000lxmqc2u4luhq",
+      "plataforma": {
+        "id": "cmx97q21i0000lxmqc2u4luhq",
+        "nombre": "Linkedin",
+        "createdAt": "2026-12-04T16:43:15.798+00:00"
+      },
+      "estadoId": "estado-standby",
+      "estado": "STANDBY",
+      "fechaPostulacion": "2026-06-17T00:00:00.000+00:00",
+      "empresaId": "empresa-marea-systems",
+      "empresa": "Marea Systems",
+      "puesto": "Desarrollador React",
+      "urlAviso": "https://example.com/ofertas/marea-systems-desarrollador-react",
+      "cvId": "cv-cv-backend",
+      "cv": {
+        "id": "cv-cv-backend",
+        "nombre": "CV Backend",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q2290003lxmq122p5ykj",
+          "formato": {
+            "id": "cmx97q2290003lxmq122p5ykj",
+            "nombre": "Formulario Web",
+            "createdAt": "2026-12-04T16:43:15.825+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2125000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Nicolás Paz",
+      "fechaContactado": "2026-06-25T00:00:00.000+00:00",
+      "observaciones": "Avanzó a entrevista técnica",
+      "createdAt": "2026-06-17T09:00:00.000+00:00",
+      "updatedAt": "2026-06-25T18:00:00.000+00:00"
+    },
+    {
       "id": "cmx9ev8xw0000fgebqx41wonv",
       "plataformaId": "cmx97q21i0000lxmqc2u4luhq",
       "plataforma": {
@@ -142,7 +706,7 @@
       "fechaPostulacion": "2026-06-07T00:00:00.000+00:00",
       "empresaId": "empresa-2C34C939F8C8A26A614A6161D9CA1D08",
       "empresa": "CDA",
-      "puesto": "",
+      "puesto": "Desarrollador Frontend Senior",
       "urlAviso": "https://cdainformatica.na.teamtailor.com/connect/dashboard",
       "cvId": "cmx9w2d390000p8eb1do7270w",
       "cv": {
@@ -163,7 +727,7 @@
       "remuneracionBruta": 2800000,
       "monedaId": "moneda-ars",
       "moneda": "ARS",
-      "contacto": null,
+      "contacto": "Marina Duarte",
       "fechaContactado": "2026-12-05T00:00:00.000+00:00",
       "observaciones": "No se mostro interesado",
       "createdAt": "2026-12-04T20:03:15.332+00:00",
@@ -182,17 +746,30 @@
       "fechaPostulacion": "2026-06-07T00:00:00.000+00:00",
       "empresaId": "empresa-C3AB8CF438DFCDDE2C87145D6E8F8B84",
       "empresa": "Midas Consultores",
-      "puesto": "",
+      "puesto": "Backend Node.js Senior",
       "urlAviso": "https://midasconsultores.com/inicio/sumate/",
-      "cvId": null,
-      "cv": null,
-      "formatos": [],
-      "remuneracionBruta": null,
+      "cvId": "cv-cv-devops",
+      "cv": {
+        "id": "cv-cv-devops",
+        "nombre": "CV DevOps",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q2290003lxmq122p5ykj",
+          "formato": {
+            "id": "cmx97q2290003lxmq122p5ykj",
+            "nombre": "Formulario Web",
+            "createdAt": "2026-12-04T16:43:15.825+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 1660000,
       "monedaId": "moneda-ars",
       "moneda": "ARS",
-      "contacto": null,
-      "fechaContactado": null,
-      "observaciones": null,
+      "contacto": "Lucas Ferreyra",
+      "fechaContactado": "2026-06-12T00:00:00.000+00:00",
+      "observaciones": "A la espera de respuesta",
       "createdAt": "2026-12-04T20:03:15.366+00:00",
       "updatedAt": "2026-12-05T09:07:22.186+00:00"
     },
@@ -209,17 +786,30 @@
       "fechaPostulacion": "2026-06-07T00:00:00.000+00:00",
       "empresaId": "empresa-F710BEDF3D9ACF15A92BFE61BB8D4887",
       "empresa": "C&S",
-      "puesto": "",
+      "puesto": "Full Stack TypeScript",
       "urlAviso": "https://cys.com.ar/contacto/sumarme",
-      "cvId": null,
-      "cv": null,
-      "formatos": [],
-      "remuneracionBruta": null,
+      "cvId": "cv-cv-backend",
+      "cv": {
+        "id": "cv-cv-backend",
+        "nombre": "CV Backend",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22t0006lxmqghpq3rue",
+          "formato": {
+            "id": "cmx97q22t0006lxmqghpq3rue",
+            "nombre": "Linkedin Chat",
+            "createdAt": "2026-12-04T16:43:15.845+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 1870000,
       "monedaId": "moneda-ars",
       "moneda": "ARS",
-      "contacto": null,
-      "fechaContactado": null,
-      "observaciones": null,
+      "contacto": "Sofía Aguirre",
+      "fechaContactado": "2026-06-12T00:00:00.000+00:00",
+      "observaciones": "Postulación reciente",
       "createdAt": "2026-12-04T20:03:15.409+00:00",
       "updatedAt": "2026-12-05T05:53:01.889+00:00"
     },
@@ -236,19 +826,464 @@
       "fechaPostulacion": "2026-06-07T00:00:00.000+00:00",
       "empresaId": "empresa-BF502CD8A6131E45DA9A2898B0822CFE",
       "empresa": "IT4W",
-      "puesto": "",
+      "puesto": "SRE / DevOps",
       "urlAviso": "https://it4w.net/about-us",
-      "cvId": null,
-      "cv": null,
-      "formatos": [],
-      "remuneracionBruta": null,
+      "cvId": "cmx9w2d390000p8eb1do7270w",
+      "cv": {
+        "id": "cmx9w2d390000p8eb1do7270w",
+        "nombre": "CV Lider",
+        "createdAt": "2026-12-05T04:04:40.774+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22g0004lxmqg4l439js",
+          "formato": {
+            "id": "cmx97q22g0004lxmqg4l439js",
+            "nombre": "Postulacion Directa",
+            "createdAt": "2026-12-04T16:43:15.832+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2080000,
       "monedaId": "moneda-ars",
       "moneda": "ARS",
-      "contacto": null,
+      "contacto": "Tomás Berón",
       "fechaContactado": null,
-      "observaciones": null,
+      "observaciones": "Enviada, sin respuesta todavía",
       "createdAt": "2026-12-04T20:03:15.425+00:00",
       "updatedAt": "2026-12-04T20:03:15.425+00:00"
+    },
+    {
+      "id": "demo-016",
+      "plataformaId": "plataforma-glassdoor",
+      "plataforma": {
+        "id": "plataforma-glassdoor",
+        "nombre": "Glassdoor",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "estadoId": "estado-standby",
+      "estado": "STANDBY",
+      "fechaPostulacion": "2026-05-22T00:00:00.000+00:00",
+      "empresaId": "empresa-delta-software",
+      "empresa": "Delta Software",
+      "puesto": "Data Engineer",
+      "urlAviso": "https://example.com/ofertas/delta-software-data-engineer",
+      "cvId": "cmx9w2d390000p8eb1do7270w",
+      "cv": {
+        "id": "cmx9w2d390000p8eb1do7270w",
+        "nombre": "CV Lider",
+        "createdAt": "2026-12-05T04:04:40.774+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22g0004lxmqg4l439js",
+          "formato": {
+            "id": "cmx97q22g0004lxmqg4l439js",
+            "nombre": "Postulacion Directa",
+            "createdAt": "2026-12-04T16:43:15.832+00:00"
+          }
+        },
+        {
+          "formatoId": "cmx97q22n0005lxmqabqynj3d",
+          "formato": {
+            "id": "cmx97q22n0005lxmqabqynj3d",
+            "nombre": "Email",
+            "createdAt": "2026-12-04T16:43:15.840+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2125000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Nicolás Paz",
+      "fechaContactado": "2026-06-01T00:00:00.000+00:00",
+      "observaciones": "Avanzó a entrevista técnica",
+      "createdAt": "2026-05-22T09:00:00.000+00:00",
+      "updatedAt": "2026-06-01T18:00:00.000+00:00"
+    },
+    {
+      "id": "demo-005",
+      "plataformaId": "plataforma-zonajobs",
+      "plataforma": {
+        "id": "plataforma-zonajobs",
+        "nombre": "ZonaJobs",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "estadoId": "estado-enviado",
+      "estado": "ENVIADO",
+      "fechaPostulacion": "2026-05-14T00:00:00.000+00:00",
+      "empresaId": "empresa-andina-tech",
+      "empresa": "Andina Tech",
+      "puesto": "Tech Lead Frontend",
+      "urlAviso": "https://example.com/ofertas/andina-tech-tech-lead-frontend",
+      "cvId": "cmx9w2d390000p8eb1do7270w",
+      "cv": {
+        "id": "cmx9w2d390000p8eb1do7270w",
+        "nombre": "CV Lider",
+        "createdAt": "2026-12-05T04:04:40.774+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22n0005lxmqabqynj3d",
+          "formato": {
+            "id": "cmx97q22n0005lxmqabqynj3d",
+            "nombre": "Email",
+            "createdAt": "2026-12-04T16:43:15.840+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 1940000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Camila Ríos",
+      "fechaContactado": "2026-05-21T00:00:00.000+00:00",
+      "observaciones": "Pidieron el CV actualizado",
+      "createdAt": "2026-05-14T09:00:00.000+00:00",
+      "updatedAt": "2026-05-21T18:00:00.000+00:00"
+    },
+    {
+      "id": "demo-015",
+      "plataformaId": "cmx97q21i0000lxmqc2u4luhq",
+      "plataforma": {
+        "id": "cmx97q21i0000lxmqc2u4luhq",
+        "nombre": "Linkedin",
+        "createdAt": "2026-12-04T16:43:15.798+00:00"
+      },
+      "estadoId": "estado-enviado",
+      "estado": "ENVIADO",
+      "fechaPostulacion": "2026-04-19T00:00:00.000+00:00",
+      "empresaId": "empresa-nexo-data",
+      "empresa": "Nexo Data",
+      "puesto": "Backend Go",
+      "urlAviso": "https://example.com/ofertas/nexo-data-backend-go",
+      "cvId": "cv-cv-devops",
+      "cv": {
+        "id": "cv-cv-devops",
+        "nombre": "CV DevOps",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22t0006lxmqghpq3rue",
+          "formato": {
+            "id": "cmx97q22t0006lxmqghpq3rue",
+            "nombre": "Linkedin Chat",
+            "createdAt": "2026-12-04T16:43:15.845+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 4100,
+      "monedaId": "moneda-usd",
+      "moneda": "USD",
+      "contacto": "Camila Ríos",
+      "fechaContactado": null,
+      "observaciones": "Postulación reciente",
+      "createdAt": "2026-04-19T09:00:00.000+00:00",
+      "updatedAt": "2026-04-19T06:00:00.000+00:00"
+    },
+    {
+      "id": "demo-004",
+      "plataformaId": "cmx97q21s0001lxmqricirqf6",
+      "plataforma": {
+        "id": "cmx97q21s0001lxmqricirqf6",
+        "nombre": "Indeed",
+        "createdAt": "2026-12-04T16:43:15.808+00:00"
+      },
+      "estadoId": "estado-rechazado",
+      "estado": "RECHAZADO",
+      "fechaPostulacion": "2026-04-11T00:00:00.000+00:00",
+      "empresaId": "empresa-cobre-digital",
+      "empresa": "Cobre Digital",
+      "puesto": "SRE / DevOps",
+      "urlAviso": "https://example.com/ofertas/cobre-digital-sre-devops",
+      "cvId": "cv-cv-dev",
+      "cv": {
+        "id": "cv-cv-dev",
+        "nombre": "CV Dev",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22g0004lxmqg4l439js",
+          "formato": {
+            "id": "cmx97q22g0004lxmqg4l439js",
+            "nombre": "Postulacion Directa",
+            "createdAt": "2026-12-04T16:43:15.832+00:00"
+          }
+        },
+        {
+          "formatoId": "cmx97q22n0005lxmqabqynj3d",
+          "formato": {
+            "id": "cmx97q22n0005lxmqabqynj3d",
+            "nombre": "Email",
+            "createdAt": "2026-12-04T16:43:15.840+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 1755000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Tomás Berón",
+      "fechaContactado": "2026-04-17T00:00:00.000+00:00",
+      "observaciones": "Oferta informal, a evaluar",
+      "createdAt": "2026-04-11T09:00:00.000+00:00",
+      "updatedAt": "2026-04-17T18:00:00.000+00:00"
+    },
+    {
+      "id": "demo-014",
+      "plataformaId": "plataforma-zonajobs",
+      "plataforma": {
+        "id": "plataforma-zonajobs",
+        "nombre": "ZonaJobs",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "estadoId": "estado-rechazado",
+      "estado": "RECHAZADO",
+      "fechaPostulacion": "2026-03-16T00:00:00.000+00:00",
+      "empresaId": "empresa-horizonte-salud",
+      "empresa": "Horizonte Salud",
+      "puesto": "Frontend Vue",
+      "urlAviso": "https://example.com/ofertas/horizonte-salud-frontend-vue",
+      "cvId": "cv-cv-backend",
+      "cv": {
+        "id": "cv-cv-backend",
+        "nombre": "CV Backend",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q2290003lxmq122p5ykj",
+          "formato": {
+            "id": "cmx97q2290003lxmq122p5ykj",
+            "nombre": "Formulario Web",
+            "createdAt": "2026-12-04T16:43:15.825+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 1755000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Tomás Berón",
+      "fechaContactado": "2026-03-24T00:00:00.000+00:00",
+      "observaciones": "Oferta informal, a evaluar",
+      "createdAt": "2026-03-16T09:00:00.000+00:00",
+      "updatedAt": "2026-03-24T18:00:00.000+00:00"
+    },
+    {
+      "id": "demo-003",
+      "plataformaId": "cmx97q21i0000lxmqc2u4luhq",
+      "plataforma": {
+        "id": "cmx97q21i0000lxmqc2u4luhq",
+        "nombre": "Linkedin",
+        "createdAt": "2026-12-04T16:43:15.798+00:00"
+      },
+      "estadoId": "estado-enviado",
+      "estado": "ENVIADO",
+      "fechaPostulacion": "2026-03-08T00:00:00.000+00:00",
+      "empresaId": "empresa-bluewave-labs",
+      "empresa": "Bluewave Labs",
+      "puesto": "Full Stack TypeScript",
+      "urlAviso": "https://example.com/ofertas/bluewave-labs-full-stack-typescript",
+      "cvId": "cv-cv-backend",
+      "cv": {
+        "id": "cv-cv-backend",
+        "nombre": "CV Backend",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22t0006lxmqghpq3rue",
+          "formato": {
+            "id": "cmx97q22t0006lxmqghpq3rue",
+            "nombre": "Linkedin Chat",
+            "createdAt": "2026-12-04T16:43:15.845+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 3300,
+      "monedaId": "moneda-usd",
+      "moneda": "USD",
+      "contacto": "Sofía Aguirre",
+      "fechaContactado": null,
+      "observaciones": "Postulación reciente",
+      "createdAt": "2026-03-08T09:00:00.000+00:00",
+      "updatedAt": "2026-03-08T06:00:00.000+00:00"
+    },
+    {
+      "id": "demo-013",
+      "plataformaId": "cmx97q21i0000lxmqc2u4luhq",
+      "plataforma": {
+        "id": "cmx97q21i0000lxmqc2u4luhq",
+        "nombre": "Linkedin",
+        "createdAt": "2026-12-04T16:43:15.798+00:00"
+      },
+      "estadoId": "estado-enviado",
+      "estado": "ENVIADO",
+      "fechaPostulacion": "2026-02-13T00:00:00.000+00:00",
+      "empresaId": "empresa-rio-claro-logistica",
+      "empresa": "Río Claro Logística",
+      "puesto": "Platform Engineer",
+      "urlAviso": "https://example.com/ofertas/rio-claro-logistica-platform-engineer",
+      "cvId": "cv-cv-dev",
+      "cv": {
+        "id": "cv-cv-dev",
+        "nombre": "CV Dev",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22n0005lxmqabqynj3d",
+          "formato": {
+            "id": "cmx97q22n0005lxmqabqynj3d",
+            "nombre": "Email",
+            "createdAt": "2026-12-04T16:43:15.840+00:00"
+          }
+        },
+        {
+          "formatoId": "cmx97q2290003lxmq122p5ykj",
+          "formato": {
+            "id": "cmx97q2290003lxmq122p5ykj",
+            "nombre": "Formulario Web",
+            "createdAt": "2026-12-04T16:43:15.825+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 1570000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Sofía Aguirre",
+      "fechaContactado": "2026-02-20T00:00:00.000+00:00",
+      "observaciones": "Segunda entrevista agendada",
+      "createdAt": "2026-02-13T09:00:00.000+00:00",
+      "updatedAt": "2026-02-20T18:00:00.000+00:00"
+    },
+    {
+      "id": "demo-002",
+      "plataformaId": "cmx97q2210002lxmq0rwrmfxv",
+      "plataforma": {
+        "id": "cmx97q2210002lxmq0rwrmfxv",
+        "nombre": "EmpleosIT",
+        "createdAt": "2026-12-04T16:43:15.817+00:00"
+      },
+      "estadoId": "estado-en-curso",
+      "estado": "EN_CURSO",
+      "fechaPostulacion": "2026-02-05T00:00:00.000+00:00",
+      "empresaId": "empresa-delta-software",
+      "empresa": "Delta Software",
+      "puesto": "Backend Node.js Senior",
+      "urlAviso": "https://example.com/ofertas/delta-software-backend-node-js-senior",
+      "cvId": "cv-cv-devops",
+      "cv": {
+        "id": "cv-cv-devops",
+        "nombre": "CV DevOps",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q2290003lxmq122p5ykj",
+          "formato": {
+            "id": "cmx97q2290003lxmq122p5ykj",
+            "nombre": "Formulario Web",
+            "createdAt": "2026-12-04T16:43:15.825+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 1385000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Lucas Ferreyra",
+      "fechaContactado": "2026-02-09T00:00:00.000+00:00",
+      "observaciones": "Pidieron pretensión salarial",
+      "createdAt": "2026-02-05T09:00:00.000+00:00",
+      "updatedAt": "2026-02-09T18:00:00.000+00:00"
+    },
+    {
+      "id": "demo-012",
+      "plataformaId": "cmx97q21s0001lxmqricirqf6",
+      "plataforma": {
+        "id": "cmx97q21s0001lxmqricirqf6",
+        "nombre": "Indeed",
+        "createdAt": "2026-12-04T16:43:15.808+00:00"
+      },
+      "estadoId": "estado-en-curso",
+      "estado": "EN_CURSO",
+      "fechaPostulacion": "2026-01-10T00:00:00.000+00:00",
+      "empresaId": "empresa-vertex-seguros",
+      "empresa": "Vertex Seguros",
+      "puesto": "QA Automation",
+      "urlAviso": "https://example.com/ofertas/vertex-seguros-qa-automation",
+      "cvId": "cv-cv-devops",
+      "cv": {
+        "id": "cv-cv-devops",
+        "nombre": "CV DevOps",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22g0004lxmqg4l439js",
+          "formato": {
+            "id": "cmx97q22g0004lxmqg4l439js",
+            "nombre": "Postulacion Directa",
+            "createdAt": "2026-12-04T16:43:15.832+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 1385000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Lucas Ferreyra",
+      "fechaContactado": "2026-01-16T00:00:00.000+00:00",
+      "observaciones": "Pidieron pretensión salarial",
+      "createdAt": "2026-01-10T09:00:00.000+00:00",
+      "updatedAt": "2026-01-16T18:00:00.000+00:00"
+    },
+    {
+      "id": "demo-001",
+      "plataformaId": "cmx97q21i0000lxmqc2u4luhq",
+      "plataforma": {
+        "id": "cmx97q21i0000lxmqc2u4luhq",
+        "nombre": "Linkedin",
+        "createdAt": "2026-12-04T16:43:15.798+00:00"
+      },
+      "estadoId": "estado-enviado",
+      "estado": "ENVIADO",
+      "fechaPostulacion": "2026-01-02T00:00:00.000+00:00",
+      "empresaId": "empresa-nexo-data",
+      "empresa": "Nexo Data",
+      "puesto": "Desarrollador Frontend Senior",
+      "urlAviso": "https://example.com/ofertas/nexo-data-desarrollador-frontend-senior",
+      "cvId": "cv-cv-dev",
+      "cv": {
+        "id": "cv-cv-dev",
+        "nombre": "CV Dev",
+        "createdAt": "2026-01-05T09:00:00.000+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q22n0005lxmqabqynj3d",
+          "formato": {
+            "id": "cmx97q22n0005lxmqabqynj3d",
+            "nombre": "Email",
+            "createdAt": "2026-12-04T16:43:15.840+00:00"
+          }
+        },
+        {
+          "formatoId": "cmx97q2290003lxmq122p5ykj",
+          "formato": {
+            "id": "cmx97q2290003lxmq122p5ykj",
+            "nombre": "Formulario Web",
+            "createdAt": "2026-12-04T16:43:15.825+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 1200000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": "Marina Duarte",
+      "fechaContactado": null,
+      "observaciones": "Enviada, sin respuesta todavía",
+      "createdAt": "2026-01-02T09:00:00.000+00:00",
+      "updatedAt": "2026-01-02T06:00:00.000+00:00"
     }
   ]
 }

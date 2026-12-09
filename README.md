@@ -31,6 +31,20 @@ npx tsx scripts/export-demo-snapshot.ts [ruta-a-la-db] [ruta-de-salida]
 
 El JSON resultante se commitea. El workflow de GitHub Actions **no** accede a ninguna base: la demo usa el snapshot versionado.
 
+### Datos de ejemplo
+
+`npm run demo:data` enriquece el snapshot con datos sintéticos reproducibles: rellena los campos vacíos de las postulaciones reales y agrega 21 postulaciones de muestra con empresas, puestos, contactos y fechas variadas.
+
+Es idempotente: los registros generados usan ids con prefijo `demo-`, así que volver a correrlo los reemplaza en lugar de duplicarlos. Las postulaciones reales se conservan.
+
+```bash
+npm run demo:data
+```
+
+Ojo: `npm run demo:snapshot` vuelve a leer la base y descarta los datos sintéticos. El orden es snapshot y después datos.
+
+La constante `CONTACTED_ENVIADO_INDEXES` controla cuántas postulaciones en estado `ENVIADO` ya recibieron respuesta. Se mantiene por debajo del total a propósito, para que el KPI "% contactado" no quede fijo en 100 %.
+
 ## Desarrollo local
 
 ```bash
