@@ -7,7 +7,7 @@ import { importExcel } from "@/lib/api-client";
 import { Upload } from "lucide-react";
 
 interface ImportButtonProps {
-  onImported: () => void;
+  onImported?: () => void;
 }
 
 export function ImportButton({ onImported }: ImportButtonProps) {
@@ -24,7 +24,7 @@ export function ImportButton({ onImported }: ImportButtonProps) {
       const result = await importExcel(file);
       if (result.importados > 0) {
         toast.success(`${result.importados} postulaciones importadas`);
-        onImported();
+        onImported?.();
       }
       if (result.errores.length > 0) {
         toast.warning(`${result.errores.length} filas con errores`, {

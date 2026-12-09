@@ -16,15 +16,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { CreatableCombobox } from "@/components/postulaciones/creatable-combobox";
 import { CreatableMultiCombobox } from "@/components/postulaciones/creatable-multi-combobox";
-import { createCv, createFormato, createPlataforma, createPostulacion, updatePostulacion } from "@/lib/api-client";
-import { ESTADO_LABELS, ESTADO_OPTIONS, MONEDA_LABELS, MONEDA_OPTIONS } from "@/lib/labels";
+import { createCv, createEmpresa, createFormato, createPlataforma, createPostulacion, updatePostulacion } from "@/lib/api-client";
+import { ESTADO_LABELS, MONEDA_LABELS } from "@/lib/labels";
 import type { Catalogo, Postulacion, PostulacionFormValues } from "@/lib/types";
 
 const EMPTY_FORM: PostulacionFormValues = {
   plataformaId: "",
   estado: "ENVIADO",
   fechaPostulacion: "",
-  empresa: "",
+  empresaId: "",
   puesto: "",
   urlAviso: "",
   cvId: null,
@@ -41,7 +41,7 @@ function toFormValues(p: Postulacion): PostulacionFormValues {
     plataformaId: p.plataformaId,
     estado: p.estado,
     fechaPostulacion: p.fechaPostulacion.slice(0, 10),
-    empresa: p.empresa,
+    empresaId: p.empresaId,
     puesto: p.puesto,
     urlAviso: p.urlAviso ?? "",
     cvId: p.cvId,
@@ -61,9 +61,13 @@ interface PostulacionFormDialogProps {
   plataformas: Catalogo[];
   cvs: Catalogo[];
   formatos: Catalogo[];
+  empresas: Catalogo[];
+  estados: Catalogo[];
+  monedas: Catalogo[];
   onPlataformasChange: (items: Catalogo[]) => void;
   onCvsChange: (items: Catalogo[]) => void;
   onFormatosChange: (items: Catalogo[]) => void;
+  onEmpresasChange: (items: Catalogo[]) => void;
   onSaved: () => void;
 }
 
@@ -86,9 +90,13 @@ interface PostulacionFormFieldsProps {
   plataformas: Catalogo[];
   cvs: Catalogo[];
   formatos: Catalogo[];
+  empresas: Catalogo[];
+  estados: Catalogo[];
+  monedas: Catalogo[];
   onPlataformasChange: (items: Catalogo[]) => void;
   onCvsChange: (items: Catalogo[]) => void;
   onFormatosChange: (items: Catalogo[]) => void;
+  onEmpresasChange: (items: Catalogo[]) => void;
   onOpenChange: (open: boolean) => void;
   onSaved: () => void;
 }
@@ -98,9 +106,13 @@ function PostulacionFormFields({
   plataformas,
   cvs,
   formatos,
+  empresas,
+  estados,
+  monedas,
   onPlataformasChange,
   onCvsChange,
   onFormatosChange,
+  onEmpresasChange,
   onOpenChange,
   onSaved,
 }: PostulacionFormFieldsProps) {
@@ -125,11 +137,17 @@ function PostulacionFormFields({
     return created;
   }
 
+  async function handleCreateEmpresa(nombre: string) {
+    const created = await createEmpresa(nombre);
+    onEmpresasChange([...empresas, created]);
+    return created;
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!values.plataformaId) return toast.error("Elegí una plataforma");
     if (!values.fechaPostulacion) return toast.error("Elegí la fecha de postulación");
-    if (!values.empresa.trim()) return toast.error("La empresa es obligatoria");
+    if (!values.empresaId) return toast.error("La empresa es obligatoria");
     if (values.remuneracionBruta && Number(values.remuneracionBruta) > 99999999) {
       return toast.error("La remuneración bruta no puede superar 99.999.999");
     }
@@ -170,9 +188,9 @@ function PostulacionFormFields({
             <SelectValue>{(v: string) => ESTADO_LABELS[v as keyof typeof ESTADO_LABELS] ?? v}</SelectValue>
           </SelectTrigger>
           <SelectContent>
-            {ESTADO_OPTIONS.map((e) => (
-              <SelectItem key={e} value={e}>
-                {ESTADO_LABELS[e]}
+            {estados.map((e) => (
+              <SelectItem key={e.id} value={e.codigo ?? e.nombre}>
+                {ESTADO_LABELS[(e.codigo ?? e.nombre) as keyof typeof ESTADO_LABELS] ?? e.nombre}
               </SelectItem>
             ))}
           </SelectContent>
@@ -191,7 +209,13 @@ function PostulacionFormFields({
 
       <div className="space-y-1.5">
         <Label htmlFor="empresa">Empresa *</Label>
-        <Input id="empresa" value={values.empresa} onChange={(e) => setValues((v) => ({ ...v, empresa: e.target.value }))} />
+        <CreatableCombobox
+          items={empresas}
+          value={values.empresaId}
+          onChange={(id) => setValues((v) => ({ ...v, empresaId: id }))}
+          onCreate={handleCreateEmpresa}
+          placeholder="Buscar o crear empresa..."
+        />
       </div>
 
       <div className="space-y-1.5">
@@ -229,9 +253,9 @@ function PostulacionFormFields({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="__none__">Sin especificar</SelectItem>
-            {MONEDA_OPTIONS.map((m) => (
-              <SelectItem key={m} value={m}>
-                {MONEDA_LABELS[m]}
+            {monedas.map((m) => (
+              <SelectItem key={m.id} value={m.codigo ?? m.nombre}>
+                {MONEDA_LABELS[(m.codigo ?? m.nombre) as keyof typeof MONEDA_LABELS] ?? m.nombre}
               </SelectItem>
             ))}
           </SelectContent>

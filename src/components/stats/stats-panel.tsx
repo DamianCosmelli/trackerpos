@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, XAxis } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { ChartConfig, ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { ESTADO_LABELS } from "@/lib/labels";
 import { fetchStats } from "@/lib/api-client";
 import type { Stats } from "@/lib/types";
 
 const ESTADO_COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)"];
+const PLATAFORMA_COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
 
 const plataformaChartConfig = {
   total: { label: "Postulaciones", color: "var(--chart-1)" },
@@ -33,19 +34,19 @@ export function StatsPanel() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Card>
-          <CardHeader>
+          <CardHeader className="text-center">
             <CardDescription>Total de registros</CardDescription>
             <CardTitle className="text-3xl">{stats.totalRegistros}</CardTitle>
           </CardHeader>
         </Card>
         <Card>
-          <CardHeader>
+          <CardHeader className="text-center">
             <CardDescription>Total contactado</CardDescription>
             <CardTitle className="text-3xl">{stats.totalContactado}</CardTitle>
           </CardHeader>
         </Card>
         <Card>
-          <CardHeader>
+          <CardHeader className="text-center">
             <CardDescription>% contactado</CardDescription>
             <CardTitle className="text-3xl">{stats.porcentajeContactado.toFixed(1)}%</CardTitle>
           </CardHeader>
@@ -69,6 +70,7 @@ export function StatsPanel() {
                       <Cell key={entry.estado} fill={ESTADO_COLORS[index % ESTADO_COLORS.length]} />
                     ))}
                   </Pie>
+                  <ChartLegend content={<ChartLegendContent nameKey="estado" />} />
                 </PieChart>
               </ChartContainer>
             )}
@@ -88,7 +90,11 @@ export function StatsPanel() {
                   <CartesianGrid vertical={false} />
                   <XAxis dataKey="nombre" tickLine={false} axisLine={false} />
                   <ChartTooltip content={<ChartTooltipContent />} />
-                  <Bar dataKey="total" fill="var(--color-total)" radius={4} />
+                  <Bar dataKey="total" radius={4}>
+                    {stats.porPlataforma.map((entry, index) => (
+                      <Cell key={entry.plataformaId} fill={PLATAFORMA_COLORS[index % PLATAFORMA_COLORS.length]} />
+                    ))}
+                  </Bar>
                 </BarChart>
               </ChartContainer>
             )}
