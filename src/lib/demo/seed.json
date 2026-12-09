@@ -1,0 +1,254 @@
+{
+  "plataformas": [
+    {
+      "id": "cmx9ev8z90003fgeb8ozdhj1z",
+      "nombre": "Consultora",
+      "createdAt": "2026-12-04T20:03:15.381+00:00"
+    },
+    {
+      "id": "cmx97q2210002lxmq0rwrmfxv",
+      "nombre": "EmpleosIT",
+      "createdAt": "2026-12-04T16:43:15.817+00:00"
+    },
+    {
+      "id": "cmx97q21s0001lxmqricirqf6",
+      "nombre": "Indeed",
+      "createdAt": "2026-12-04T16:43:15.808+00:00"
+    },
+    {
+      "id": "cmx97q21i0000lxmqc2u4luhq",
+      "nombre": "Linkedin",
+      "createdAt": "2026-12-04T16:43:15.798+00:00"
+    }
+  ],
+  "cvs": [
+    {
+      "id": "cmxa6urqf0000lkebpsba7p51",
+      "nombre": "CV Delivery",
+      "createdAt": "2026-12-05T09:06:42.279+00:00"
+    },
+    {
+      "id": "cmx9w2d390000p8eb1do7270w",
+      "nombre": "CV Lider",
+      "createdAt": "2026-12-05T04:04:40.774+00:00"
+    }
+  ],
+  "formatos": [
+    {
+      "id": "cmx97q22n0005lxmqabqynj3d",
+      "nombre": "Email",
+      "createdAt": "2026-12-04T16:43:15.840+00:00"
+    },
+    {
+      "id": "cmx97q2290003lxmq122p5ykj",
+      "nombre": "Formulario Web",
+      "createdAt": "2026-12-04T16:43:15.825+00:00"
+    },
+    {
+      "id": "cmx97q22t0006lxmqghpq3rue",
+      "nombre": "Linkedin Chat",
+      "createdAt": "2026-12-04T16:43:15.845+00:00"
+    },
+    {
+      "id": "cmx97q22g0004lxmqg4l439js",
+      "nombre": "Postulacion Directa",
+      "createdAt": "2026-12-04T16:43:15.832+00:00"
+    }
+  ],
+  "empresas": [
+    {
+      "id": "empresa-F710BEDF3D9ACF15A92BFE61BB8D4887",
+      "nombre": "C&S",
+      "createdAt": "2026-12-05 08:34:17"
+    },
+    {
+      "id": "empresa-2C34C939F8C8A26A614A6161D9CA1D08",
+      "nombre": "CDA",
+      "createdAt": "2026-12-05 08:34:17"
+    },
+    {
+      "id": "empresa-BF502CD8A6131E45DA9A2898B0822CFE",
+      "nombre": "IT4W",
+      "createdAt": "2026-12-05 08:34:17"
+    },
+    {
+      "id": "empresa-C3AB8CF438DFCDDE2C87145D6E8F8B84",
+      "nombre": "Midas Consultores",
+      "createdAt": "2026-12-05 08:34:17"
+    }
+  ],
+  "estados": [
+    {
+      "id": "estado-en-curso",
+      "codigo": "EN_CURSO",
+      "nombre": "En Curso",
+      "createdAt": "2026-12-05 08:34:17"
+    },
+    {
+      "id": "estado-enviado",
+      "codigo": "ENVIADO",
+      "nombre": "Enviado",
+      "createdAt": "2026-12-05 08:34:17"
+    },
+    {
+      "id": "estado-rechazado",
+      "codigo": "RECHAZADO",
+      "nombre": "Rechazado",
+      "createdAt": "2026-12-05 08:34:17"
+    },
+    {
+      "id": "estado-standby",
+      "codigo": "STANDBY",
+      "nombre": "StandBy",
+      "createdAt": "2026-12-05 08:34:17"
+    }
+  ],
+  "monedas": [
+    {
+      "id": "moneda-usd",
+      "codigo": "USD",
+      "nombre": "Dólares",
+      "createdAt": "2026-12-05 08:34:17"
+    },
+    {
+      "id": "moneda-eur",
+      "codigo": "EUR",
+      "nombre": "Euros",
+      "createdAt": "2026-12-05 08:34:17"
+    },
+    {
+      "id": "moneda-ars",
+      "codigo": "ARS",
+      "nombre": "Pesos Arg.",
+      "createdAt": "2026-12-05 08:34:17"
+    }
+  ],
+  "perfil": {
+    "id": 1,
+    "linkedinUrl": "https://www.linkedin.com/in/damiancosmelli",
+    "portfolioUrl": "https://github.com/DamianCosmelli"
+  },
+  "postulaciones": [
+    {
+      "id": "cmx9ev8xw0000fgebqx41wonv",
+      "plataformaId": "cmx97q21i0000lxmqc2u4luhq",
+      "plataforma": {
+        "id": "cmx97q21i0000lxmqc2u4luhq",
+        "nombre": "Linkedin",
+        "createdAt": "2026-12-04T16:43:15.798+00:00"
+      },
+      "estadoId": "estado-en-curso",
+      "estado": "EN_CURSO",
+      "fechaPostulacion": "2026-06-07T00:00:00.000+00:00",
+      "empresaId": "empresa-2C34C939F8C8A26A614A6161D9CA1D08",
+      "empresa": "CDA",
+      "puesto": "",
+      "urlAviso": "https://cdainformatica.na.teamtailor.com/connect/dashboard",
+      "cvId": "cmx9w2d390000p8eb1do7270w",
+      "cv": {
+        "id": "cmx9w2d390000p8eb1do7270w",
+        "nombre": "CV Lider",
+        "createdAt": "2026-12-05T04:04:40.774+00:00"
+      },
+      "formatos": [
+        {
+          "formatoId": "cmx97q2290003lxmq122p5ykj",
+          "formato": {
+            "id": "cmx97q2290003lxmq122p5ykj",
+            "nombre": "Formulario Web",
+            "createdAt": "2026-12-04T16:43:15.825+00:00"
+          }
+        }
+      ],
+      "remuneracionBruta": 2800000,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": null,
+      "fechaContactado": "2026-12-05T00:00:00.000+00:00",
+      "observaciones": "No se mostro interesado",
+      "createdAt": "2026-12-04T20:03:15.332+00:00",
+      "updatedAt": "2026-12-05T09:28:13.838+00:00"
+    },
+    {
+      "id": "cmx9ev8yt0002fgeb3lhtjj5u",
+      "plataformaId": "cmx97q2210002lxmq0rwrmfxv",
+      "plataforma": {
+        "id": "cmx97q2210002lxmq0rwrmfxv",
+        "nombre": "EmpleosIT",
+        "createdAt": "2026-12-04T16:43:15.817+00:00"
+      },
+      "estadoId": "estado-rechazado",
+      "estado": "RECHAZADO",
+      "fechaPostulacion": "2026-06-07T00:00:00.000+00:00",
+      "empresaId": "empresa-C3AB8CF438DFCDDE2C87145D6E8F8B84",
+      "empresa": "Midas Consultores",
+      "puesto": "",
+      "urlAviso": "https://midasconsultores.com/inicio/sumate/",
+      "cvId": null,
+      "cv": null,
+      "formatos": [],
+      "remuneracionBruta": null,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": null,
+      "fechaContactado": null,
+      "observaciones": null,
+      "createdAt": "2026-12-04T20:03:15.366+00:00",
+      "updatedAt": "2026-12-05T09:07:22.186+00:00"
+    },
+    {
+      "id": "cmx9ev9010004fgebb6i0d5q3",
+      "plataformaId": "cmx9ev8z90003fgeb8ozdhj1z",
+      "plataforma": {
+        "id": "cmx9ev8z90003fgeb8ozdhj1z",
+        "nombre": "Consultora",
+        "createdAt": "2026-12-04T20:03:15.381+00:00"
+      },
+      "estadoId": "estado-standby",
+      "estado": "STANDBY",
+      "fechaPostulacion": "2026-06-07T00:00:00.000+00:00",
+      "empresaId": "empresa-F710BEDF3D9ACF15A92BFE61BB8D4887",
+      "empresa": "C&S",
+      "puesto": "",
+      "urlAviso": "https://cys.com.ar/contacto/sumarme",
+      "cvId": null,
+      "cv": null,
+      "formatos": [],
+      "remuneracionBruta": null,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": null,
+      "fechaContactado": null,
+      "observaciones": null,
+      "createdAt": "2026-12-04T20:03:15.409+00:00",
+      "updatedAt": "2026-12-05T05:53:01.889+00:00"
+    },
+    {
+      "id": "cmx9ev90g0005fgeb7ampjc6x",
+      "plataformaId": "cmx97q21i0000lxmqc2u4luhq",
+      "plataforma": {
+        "id": "cmx97q21i0000lxmqc2u4luhq",
+        "nombre": "Linkedin",
+        "createdAt": "2026-12-04T16:43:15.798+00:00"
+      },
+      "estadoId": "estado-enviado",
+      "estado": "ENVIADO",
+      "fechaPostulacion": "2026-06-07T00:00:00.000+00:00",
+      "empresaId": "empresa-BF502CD8A6131E45DA9A2898B0822CFE",
+      "empresa": "IT4W",
+      "puesto": "",
+      "urlAviso": "https://it4w.net/about-us",
+      "cvId": null,
+      "cv": null,
+      "formatos": [],
+      "remuneracionBruta": null,
+      "monedaId": "moneda-ars",
+      "moneda": "ARS",
+      "contacto": null,
+      "fechaContactado": null,
+      "observaciones": null,
+      "createdAt": "2026-12-04T20:03:15.425+00:00",
+      "updatedAt": "2026-12-04T20:03:15.425+00:00"
+    }
+  ]
+}
