@@ -45,6 +45,27 @@ Ojo: `npm run demo:snapshot` vuelve a leer la base y descarta los datos sintéti
 
 La constante `CONTACTED_ENVIADO_INDEXES` controla cuántas postulaciones en estado `ENVIADO` ya recibieron respuesta. Se mantiene por debajo del total a propósito, para que el KPI "% contactado" no quede fijo en 100 %.
 
+### Excel para pruebas manuales
+
+`npm run demo:excel` genera `demo-import.xlsx` con las mismas postulaciones, en el formato que espera el importador de la aplicación completa (`POST /api/import`, campo `file`).
+
+```bash
+npm run demo:excel                      # 25 filas: reales + sintéticas
+npm run demo:excel -- --synthetic-only  # solo las 21 sintéticas
+npm run demo:excel -- ruta/salida.xlsx  # ruta alternativa
+```
+
+El archivo está en `.gitignore`: es un derivado del snapshot, no una fuente.
+
+Para importarlo: levantar el ambiente de desarrollo con el importador disponible (rama `feat/vps_hosting`), entrar con sesión iniciada y subir el archivo desde la pantalla de importación. El archivo no incluye datos de acceso.
+
+Dos límites que vienen del importador, no de este export:
+
+- **`contacto` no se importa.** El flujo de importación no persiste ese campo, así que las postulaciones quedan sin contacto.
+- **Los CVs pierden el prefijo `CV `.** El importador deriva el nombre del CV del encabezado quitando ese prefijo, así que en la base quedan como `Lider`, `Dev`, `DevOps` y `Backend`. La app completa ya tiene `CV Lider` en su catálogo, por lo que el import crea `Lider` como uno nuevo.
+
+Importar las 25 filas sobre una base que ya tiene las 4 postulaciones reales las duplica. Usá `--synthetic-only` si querés evitar eso.
+
 ## Desarrollo local
 
 ```bash

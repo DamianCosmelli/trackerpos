@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "demo:snapshot": "tsx scripts/export-demo-snapshot.ts",
-    "demo:data": "tsx scripts/generate-demo-data.ts"
+    "demo:data": "tsx scripts/generate-demo-data.ts",
+    "demo:excel": "tsx scripts/export-demo-excel.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

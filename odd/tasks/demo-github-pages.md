@@ -122,6 +122,17 @@ Entrega: `ask-on-risk` | Verificación: `next build` con `output: 'export'`, `ts
   - El script es idempotente: los ids generados llevan prefijo `demo-` y se reemplazan en cada corrida.
 - Verificación: validación de referencias y campos vacíos sobre el JSON; correr el script dos veces y comparar el hash; build; revisar la tabla y el panel de estadísticas en el navegador.
 
+### S9 — Excel de importación para pruebas manuales
+- Pedido: "puedes crear con esos datos un archivo excel para que lo importe en el ambiente de desarrollo para pruebas manuales."
+- Alcance: `scripts/export-demo-excel.ts` (`npm run demo:excel`) que lee `seed.json` y escribe un `.xlsx` compatible con `parseExcelBuffer` de `src/lib/excel-import.ts` (rama `feat/vps_hosting`).
+- Contrato del importador que condiciona el layout: fila de encabezado detectada por la celda `Plataforma`; columnas de CV dinámicas entre `URL Aviso` y la primera columna de formato, con el prefijo `CV ` recortado para derivar el nombre del catálogo; toda columna intermedia restante se interpreta como formato; al menos una columna de formato debe existir.
+- Criterios de aceptación:
+  - El archivo parsea con `parseExcelBuffer` sin errores y sin perder filas.
+  - Los valores coinciden con el snapshot en plataforma, estado, fecha, empresa, puesto, URL, CV, formatos, remuneración, moneda, fecha de contacto y observaciones.
+  - El archivo es un derivado: se ignora en git y se regenera con un comando.
+  - Se documentan los límites heredados del importador (`contacto` no se persiste; los CVs pierden el prefijo `CV `).
+- Verificación: correr el parser real extraído de `feat/vps_hosting` contra el archivo generado y comparar fila por fila con el snapshot.
+
 ## Tareas
 
 - T1 — S1 — Crear ramas `preview` y `demo` desde `feat/vps_hosting` — ruta: inline — estado: hecho (ramas locales; push a cargo del usuario) — riesgo: none — sin dependencias.
@@ -132,6 +143,7 @@ Entrega: `ask-on-risk` | Verificación: `next build` con `output: 'export'`, `ts
 - T6 — S6 — Crear `.github/workflows/deploy-demo.yml` — ruta: inline — estado: hecho (archivo creado; ejecución pendiente del push) — riesgo: item 5 (CI y publicación) — depende de T2.
 - T7 — S7 — Banner de demo y README — ruta: inline — estado: hecho — evidencia: banner visible y README reescrito para la demo — riesgo: none — depende de T5 y T6.
 - T8 — S8 — Datos sintéticos (`generate-demo-data.ts`) — ruta: inline — estado: hecho — evidencia: 25 postulaciones (4 reales enriquecidas + 21 sintéticas); 0 campos vacíos salvo `fechaContactado` en 10; referencias válidas 0 inválidas; ejecución idempotente (hash estable); 60.0 % contactado; filtro por CV DevOps devuelve 6 filas; build y navegador sin errores — riesgo: none — depende de T4.
+- T9 — S9 — Excel de importación (`export-demo-excel.ts`) — ruta: inline — estado: hecho — evidencia: `demo-import.xlsx` con 25 filas y 18 columnas; parseado con el `parseExcelBuffer` real de `feat/vps_hosting`: 25 filas, 0 errores, coincidencia campo por campo con el snapshot; archivo ignorado en git — riesgo: item 6 (el contrato de columnas no tiene tests; se verificó con el parser real) — depende de T8.
 
 ## Dependencias
 
@@ -179,3 +191,4 @@ Entrega: `ask-on-risk` | Verificación: `next build` con `output: 'export'`, `ts
 - L15 — Pedido: "puedo generar datos manualmente? para hacer mas atractivo las estadisticas" y "Vamos por la B, hacelo con variedad de empresas (inventa si necesitas), EN tipo de CV, pone CV Lider, CV Dev, CV DVops, CV Backend." y "No dejes campos vacios en la postulacion." Se corrige "DVops" a "CV DevOps" y se avisa. Se decide llenar `fechaContactado` en todo menos 10 de las `ENVIADO` para que el KPI no quede fijo en 100 %; la selección vive en la constante `CONTACTED_ENVIADO_INDEXES`.
 - L16 — T8 evidencia: `scripts/generate-demo-data.ts` + `npm run demo:data`. Resultado: 25 postulaciones (4 reales enriquecidas + 21 sintéticas); estados ENVIADO 12 / RECHAZADO 5 / EN_CURSO 5 / STANDBY 3; plataformas Linkedin 9, EmpleosIT 4, ZonaJobs 3, Indeed 3, Glassdoor 2, Bumeran 2, Computrabajo 1, Consultora 1; CVs Dev 7, Lider 6, Backend 6, DevOps 6; 15/25 contactadas (60.0 %). Validación: 0 campos vacíos (salvo `fechaContactado` en 10), 0 referencias inválidas, ids únicos, idempotente (hash estable en dos corridas). `eslint` limpio y build OK.
 - L17 — Defecto detectado en verificación visual: con 8 plataformas el `BarChart` de `stats-panel.tsx` mostraba 8 barras pero solo 7 etiquetas (Glassdoor sin nombre) y "Computrabajo" cortada en el borde, porque recharts usa `interval="preserveEnd"` por defecto. Se forzó `interval={0}`, `angle={-35}`, `height={64}` y `margin.left={44}`; captura confirma las 8 etiquetas completas.
+- L18 — Pedido: "puedes crear con esos datos un archivo excel para que lo importe en el ambiente de desarrollo para pruebas manuales." T9 implementa `scripts/export-demo-excel.ts` (`npm run demo:excel`). Layout derivado del importador real: Plataforma, Estado, Fecha de Post., Empresa, Puesto, URL Aviso, CV Lider/Dev/DevOps/Backend, Email/Formulario Web/Linkedin Chat/Postulacion Directa, Remuneración Bruta, Moneda, Fecha de Contacto, Observaciones. Verificación: se extrajo `src/lib/excel-import.ts` de `feat/vps_hosting` a un archivo temporal y se ejecutó contra el `.xlsx` generado: 25 filas, 0 errores, coincidencia exacta con el snapshot en los 12 campos comparados. Los temporales se eliminaron antes del commit. Hallazgos heredados del importador: `contacto` nunca se persiste y los nombres de CV pierden el prefijo "CV " (por eso el dev creará "Lider" además de "CV Lider").
