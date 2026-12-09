@@ -10,21 +10,31 @@ datasource db {
   provider = "sqlite"
 }
 
-enum Estado {
-  ENVIADO
-  EN_CURSO
-  RECHAZADO
-  STANDBY
-}
-
-enum Moneda {
-  ARS
-  USD
-  EUR
-}
-
 model Plataforma {
   id            String        @id @default(cuid())
+  nombre        String        @unique
+  createdAt     DateTime      @default(now())
+  postulaciones Postulacion[]
+}
+
+model Empresa {
+  id            String        @id @default(cuid())
+  nombre        String        @unique
+  createdAt     DateTime      @default(now())
+  postulaciones Postulacion[]
+}
+
+model Estado {
+  id            String        @id @default(cuid())
+  codigo        String        @unique
+  nombre        String        @unique
+  createdAt     DateTime      @default(now())
+  postulaciones Postulacion[]
+}
+
+model Moneda {
+  id            String        @id @default(cuid())
+  codigo        String        @unique
   nombre        String        @unique
   createdAt     DateTime      @default(now())
   postulaciones Postulacion[]
@@ -48,16 +58,19 @@ model Postulacion {
   id                String               @id @default(cuid())
   plataformaId      String
   plataforma        Plataforma           @relation(fields: [plataformaId], references: [id])
-  estado            Estado
+  estadoId          String
+  estado            Estado               @relation(fields: [estadoId], references: [id])
   fechaPostulacion  DateTime
-  empresa           String
+  empresaId         String
+  empresa           Empresa              @relation(fields: [empresaId], references: [id])
   puesto            String
   urlAviso          String?
   cvId              String?
   cv                Cv?                  @relation(fields: [cvId], references: [id])
   formatos          PostulacionFormato[]
   remuneracionBruta Float?
-  moneda            Moneda?
+  monedaId          String?
+  moneda            Moneda?              @relation(fields: [monedaId], references: [id])
   contacto          String?
   fechaContactado   DateTime?
   observaciones     String?
@@ -78,4 +91,13 @@ model Perfil {
   id           Int     @id
   linkedinUrl  String?
   portfolioUrl String?
+}
+
+model Usuario {
+  id             String   @id @default(cuid())
+  username       String   @unique
+  passwordHash   String
+  sessionVersion Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 }

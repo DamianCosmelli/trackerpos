@@ -4,6 +4,10 @@ node_modules
 *.db
 *.db-journal
 .env*
+dist
+scripts/build-export-vps.sh
+scripts/package-vps.sh
+scripts/load-app-image.sh
 .claude
 odd
 make-test-excel.tmp.ts

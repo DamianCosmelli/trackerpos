@@ -1,5 +1,6 @@
 import type {
   Catalogo,
+  Estado,
   ImportResult,
   Perfil,
   Postulacion,
@@ -59,6 +60,50 @@ export function createFormato(nombre: string): Promise<Catalogo> {
   }).then((r) => handle(r));
 }
 
+export function fetchEmpresas(): Promise<Catalogo[]> {
+  return fetch("/api/empresas").then((r) => handle(r));
+}
+
+export function fetchEstados(): Promise<Catalogo[]> {
+  return fetch("/api/estados").then((r) => handle(r));
+}
+
+export function fetchMonedas(): Promise<Catalogo[]> {
+  return fetch("/api/monedas").then((r) => handle(r));
+}
+
+export function fetchCatalog(endpoint: string): Promise<Catalogo[]> {
+  return fetch(`/api/${endpoint}`).then((r) => handle(r));
+}
+
+export function createCatalog(endpoint: string, nombre: string): Promise<Catalogo> {
+  return fetch(`/api/${endpoint}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nombre }),
+  }).then((r) => handle(r));
+}
+
+export function updateCatalog(endpoint: string, id: string, nombre: string): Promise<Catalogo> {
+  return fetch(`/api/${endpoint}/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nombre }),
+  }).then((r) => handle(r));
+}
+
+export function deleteCatalog(endpoint: string, id: string): Promise<void> {
+  return fetch(`/api/${endpoint}/${id}`, { method: "DELETE" }).then((r) => handle(r));
+}
+
+export function createEmpresa(nombre: string): Promise<Catalogo> {
+  return fetch("/api/empresas", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nombre }),
+  }).then((r) => handle(r));
+}
+
 export function fetchPerfil(): Promise<Perfil> {
   return fetch("/api/perfil").then((r) => handle(r));
 }
@@ -93,7 +138,7 @@ function toPayload(values: PostulacionFormValues) {
     plataformaId: values.plataformaId,
     estado: values.estado,
     fechaPostulacion: values.fechaPostulacion,
-    empresa: values.empresa,
+    empresaId: values.empresaId,
     puesto: values.puesto,
     urlAviso: values.urlAviso || undefined,
     cvId: values.cvId || null,
@@ -126,6 +171,14 @@ export function deletePostulacion(id: string): Promise<void> {
   return fetch(`/api/postulaciones/${id}`, { method: "DELETE" }).then((r) => handle(r));
 }
 
+export function updateEstado(id: string, estado: Estado): Promise<Postulacion> {
+  return fetch(`/api/postulaciones/${id}/estado`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ estado }),
+  }).then((r) => handle(r));
+}
+
 export function fetchStats(): Promise<Stats> {
   return fetch("/api/stats").then((r) => handle(r));
 }
@@ -135,4 +188,39 @@ export async function importExcel(file: File): Promise<ImportResult> {
   formData.append("file", file);
   const response = await fetch("/api/import", { method: "POST", body: formData });
   return handle(response);
+}
+
+export interface SessionInfo {
+  username: string;
+}
+
+export async function fetchSession(): Promise<SessionInfo | null> {
+  const body = await fetch("/api/auth/session", { cache: "no-store" }).then((r) =>
+    handle<{ username: string | null }>(r),
+  );
+  return body.username ? { username: body.username } : null;
+}
+
+export function login(username: string, password: string): Promise<SessionInfo> {
+  return fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  }).then((r) => handle<SessionInfo>(r));
+}
+
+export function logout(): Promise<void> {
+  return fetch("/api/auth/logout", { method: "POST" }).then((r) => handle<void>(r));
+}
+
+export function changePassword(data: {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}): Promise<void> {
+  return fetch("/api/auth/password", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  }).then((r) => handle<void>(r));
 }

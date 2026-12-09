@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { parseExcelBuffer } from "@/lib/excel-import";
 import { persistParsedRows } from "@/lib/import-persist";
+import { requireApiSession } from "@/lib/auth";
 
 export async function POST(request: Request) {
+  const auth = await requireApiSession();
+  if (auth.response) return auth.response;
+
   const formData = await request.formData();
   const file = formData.get("file");
 

@@ -52,7 +52,7 @@ export function PerfilBar({ className }: { className?: string }) {
 
   if (editing) {
     return (
-      <div className={cn("flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm", className)}>
+      <div className={cn("flex flex-wrap items-center justify-center gap-2 rounded-xl border bg-card p-3 shadow-sm", className)}>
         <Link2 className="size-4 shrink-0 text-muted-foreground" />
         <Input
           value={linkedinUrl}
@@ -78,38 +78,40 @@ export function PerfilBar({ className }: { className?: string }) {
   }
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-3 rounded-xl border bg-card p-3 shadow-sm", className)}>
-      <div className="flex items-center gap-1.5">
-        <Link2 className="size-4 shrink-0 text-muted-foreground" />
-        <span className="max-w-[16rem] truncate text-sm">{perfil.linkedinUrl || "Sin link de LinkedIn"}</span>
-        {perfil.linkedinUrl && (
-          <Button
-            size="icon"
-            variant="ghost"
-            className="size-7"
-            onClick={() => copy(perfil.linkedinUrl!, "Link de LinkedIn")}
-            aria-label="Copiar link de LinkedIn"
-          >
-            <Copy className="size-3.5" />
-          </Button>
-        )}
+    <div className={cn("grid grid-cols-1 items-center gap-3 rounded-xl border bg-card p-3 shadow-sm sm:grid-cols-[1fr_auto_1fr]", className)}>
+      <div className="flex flex-wrap items-center justify-center gap-3 sm:col-start-2">
+        <div className="flex items-center gap-1.5">
+          <Link2 className="size-4 shrink-0 text-muted-foreground" />
+          <span className="max-w-[16rem] truncate text-sm">{perfil.linkedinUrl || "Sin link de LinkedIn"}</span>
+          {perfil.linkedinUrl && (
+            <Button
+              size="icon"
+              variant="ghost"
+              className="size-7"
+              onClick={() => copy(perfil.linkedinUrl!, "Link de LinkedIn")}
+              aria-label="Copiar link de LinkedIn"
+            >
+              <Copy className="size-3.5" />
+            </Button>
+          )}
+        </div>
+        <div className="flex items-center gap-1.5">
+          <Globe className="size-4 shrink-0 text-muted-foreground" />
+          <span className="max-w-[16rem] truncate text-sm">{perfil.portfolioUrl || "Sin link de portfolio"}</span>
+          {perfil.portfolioUrl && (
+            <Button
+              size="icon"
+              variant="ghost"
+              className="size-7"
+              onClick={() => copy(perfil.portfolioUrl!, "Link de portfolio")}
+              aria-label="Copiar link de portfolio"
+            >
+              <Copy className="size-3.5" />
+            </Button>
+          )}
+        </div>
       </div>
-      <div className="flex items-center gap-1.5">
-        <Globe className="size-4 shrink-0 text-muted-foreground" />
-        <span className="max-w-[16rem] truncate text-sm">{perfil.portfolioUrl || "Sin link de portfolio"}</span>
-        {perfil.portfolioUrl && (
-          <Button
-            size="icon"
-            variant="ghost"
-            className="size-7"
-            onClick={() => copy(perfil.portfolioUrl!, "Link de portfolio")}
-            aria-label="Copiar link de portfolio"
-          >
-            <Copy className="size-3.5" />
-          </Button>
-        )}
-      </div>
-      <Button size="icon" variant="ghost" className="ml-auto size-7" onClick={() => setEditing(true)} aria-label="Editar">
+      <Button size="icon" variant="ghost" className="justify-self-end size-7 sm:col-start-3" onClick={() => setEditing(true)} aria-label="Editar">
         <Pencil className="size-3.5" />
       </Button>
     </div>

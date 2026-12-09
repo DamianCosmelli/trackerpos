@@ -1,20 +1,9 @@
 import ExcelJS from "exceljs";
 import { parse as parseDate, isValid } from "date-fns";
-import { estadoValues } from "@/lib/validation";
-
-const FORMATO_COLUMN_LABELS = ["Form Web", "Postulacion Directa", "Email", "Linkedin Chat"];
-
-const ESTADO_BY_NORMALIZED: Record<string, (typeof estadoValues)[number]> = {
-  enviado: "ENVIADO",
-  encurso: "EN_CURSO",
-  rechazado: "RECHAZADO",
-  standby: "STANDBY",
-};
-
 export interface ParsedPostulacionRow {
   fila: number;
   plataformaNombre: string;
-  estado: (typeof estadoValues)[number];
+  estado: string;
   fechaPostulacion: Date;
   empresa: string;
   puesto: string;
@@ -22,6 +11,7 @@ export interface ParsedPostulacionRow {
   cvNombre: string | null;
   formatoNombres: string[];
   remuneracionBruta: number | null;
+  moneda: string | null;
   fechaContactado: Date | null;
   observaciones: string | null;
 }
@@ -40,10 +30,6 @@ function normalizeLabel(value: unknown): string {
   return String(value ?? "")
     .trim()
     .toLowerCase();
-}
-
-function normalizeForEstado(value: unknown): string {
-  return normalizeLabel(value).replace(/\s+/g, "");
 }
 
 function cellText(value: ExcelJS.CellValue): string {
@@ -85,6 +71,7 @@ interface ColumnMap {
   cvColumns: { col: number; nombre: string }[];
   formatoColumns: { col: number; nombre: string }[];
   remuneracionBruta: number | null;
+  moneda: number | null;
   fechaContactado: number | null;
   observaciones: number | null;
   url: number | null;
@@ -125,6 +112,7 @@ function buildColumnMap(headerRow: ExcelJS.Row): ColumnMap {
   const puesto = find((l) => l === "puesto");
   const urlAviso = find((l) => l === "url aviso");
   const remuneracionBruta = find((l) => l.startsWith("rem"));
+  const moneda = find((l) => l === "moneda");
   const fechaContactado = find((l) => l.startsWith("fecha de contacto"));
   const observaciones = find((l) => l === "observaciones");
   const url = find((l) => l === "url");
@@ -138,10 +126,14 @@ function buildColumnMap(headerRow: ExcelJS.Row): ColumnMap {
   }
 
   const formatoColumns: { col: number; nombre: string }[] = [];
-  for (const label of FORMATO_COLUMN_LABELS) {
-    const col = byLabel.get(normalizeLabel(label));
-    if (col) formatoColumns.push({ col, nombre: label });
-  }
+  const remuneracionCol = remuneracionBruta ?? fechaPostulacion;
+  headerRow.eachCell({ includeEmpty: false }, (cell, colNumber) => {
+    const raw = cellText(cell.value).trim();
+    if (!raw || colNumber <= (urlAviso ?? 0)) return;
+    if (colNumber >= remuneracionCol) return;
+    if (/^cv\s*-?\s*/i.test(raw)) return;
+    formatoColumns.push({ col: colNumber, nombre: raw });
+  });
 
   // Columnas de CV: booleanas dinámicas entre "URL Aviso" y la primera columna de Formato.
   const formatoColStart = Math.min(...formatoColumns.map((f) => f.col), Infinity);
@@ -164,6 +156,7 @@ function buildColumnMap(headerRow: ExcelJS.Row): ColumnMap {
     cvColumns,
     formatoColumns,
     remuneracionBruta,
+    moneda,
     fechaContactado,
     observaciones,
     url,
@@ -206,7 +199,7 @@ export async function parseExcelBuffer(buffer: Buffer): Promise<ParsedWorkbook> 
     const empresa = cellText(row.getCell(columns.empresa).value).trim();
     const puesto = cellText(row.getCell(columns.puesto).value).trim();
     const fechaPostulacion = cellDate(row.getCell(columns.fechaPostulacion).value);
-    const estado = ESTADO_BY_NORMALIZED[normalizeForEstado(estadoTexto)];
+    const estado = estadoTexto.trim();
 
     if (!plataformaNombre) {
       errors.push({ fila: r, motivo: "Falta la plataforma" });
@@ -242,6 +235,9 @@ export async function parseExcelBuffer(buffer: Buffer): Promise<ParsedWorkbook> 
     const remuneracionBruta = columns.remuneracionBruta
       ? cellNumber(row.getCell(columns.remuneracionBruta).value)
       : null;
+    const moneda = columns.moneda
+      ? cellText(row.getCell(columns.moneda).value).trim() || null
+      : null;
     const fechaContactado = columns.fechaContactado ? cellDate(row.getCell(columns.fechaContactado).value) : null;
 
     const observacionesBase = columns.observaciones ? cellText(row.getCell(columns.observaciones).value).trim() : "";
@@ -272,6 +268,7 @@ export async function parseExcelBuffer(buffer: Buffer): Promise<ParsedWorkbook> 
       cvNombre,
       formatoNombres,
       remuneracionBruta,
+      moneda,
       fechaContactado,
       observaciones,
     });

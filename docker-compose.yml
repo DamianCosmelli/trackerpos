@@ -5,6 +5,7 @@ services:
       - "3000:3000"
     environment:
       DATABASE_URL: file:/app/data/dev.db
+      AUTH_SECRET: ${AUTH_SECRET:?Definí AUTH_SECRET en un archivo .env junto a docker-compose.yml}
     volumes:
       - ./data:/app/data
     restart: unless-stopped
