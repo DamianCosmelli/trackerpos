@@ -86,9 +86,17 @@ export function StatsPanel() {
               <p className="text-sm text-muted-foreground">Sin datos.</p>
             ) : (
               <ChartContainer config={plataformaChartConfig} className="max-h-72 w-full">
-                <BarChart data={stats.porPlataforma}>
+                <BarChart data={stats.porPlataforma} margin={{ left: 44, right: 8, bottom: 8 }}>
                   <CartesianGrid vertical={false} />
-                  <XAxis dataKey="nombre" tickLine={false} axisLine={false} />
+                  <XAxis
+                    dataKey="nombre"
+                    tickLine={false}
+                    axisLine={false}
+                    interval={0}
+                    angle={-35}
+                    height={64}
+                    textAnchor="end"
+                  />
                   <ChartTooltip content={<ChartTooltipContent />} />
                   <Bar dataKey="total" radius={4}>
                     {stats.porPlataforma.map((entry, index) => (

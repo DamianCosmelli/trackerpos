@@ -1,118 +1,123 @@
-# Tracker de Postulaciones
+# Tracker de Postulaciones — demo estática
 
-Aplicación de registro de postulaciones de empleo: tabla de postulaciones con filtros, panel de estadísticas y un endpoint para importar un historial desde Excel.
+Versión demo de la aplicación, pensada para publicarse en GitHub Pages. Es un export **100% estático**: no hay servidor, no hay base de datos en runtime y no hay autenticación.
+
+Los datos se leen de un snapshot JSON commiteado y las altas, ediciones y borrados viven **solo en memoria**. Al recargar la página, todo vuelve al snapshot.
+
+> La aplicación completa (SQLite + Prisma, login, admin, import/export, despliegue Docker/VPS) vive en la rama `feat/vps_hosting`. Esta rama (`preview` → `demo`) es el fork estático para la demo.
 
 ## Stack
 
-- **Next.js** (App Router) — frontend y backend en un solo proyecto.
-- **SQLite** vía **Prisma 7** (con driver adapter `@prisma/adapter-better-sqlite3`, ya que Prisma 7 requiere un adapter explícito).
-- **shadcn/ui** (variante basada en `@base-ui/react`) + **Tailwind CSS**.
+- **Next.js** (App Router) con `output: "export"`.
+- **React** + **Tailwind CSS** + **shadcn/ui** (variante basada en `@base-ui/react`).
 - **Recharts** para los gráficos de estadísticas.
-- **exceljs** para parsear el import de Excel.
-- **Docker** para desplegar.
+- Sin Prisma, sin `better-sqlite3` y sin route handlers en el bundle.
+
+## Datos de la demo
+
+- `src/lib/demo/seed.json`: snapshot de catálogos, perfil y postulaciones. Es la única fuente de datos de la demo.
+- `src/lib/api-client.ts`: misma superficie que el cliente real, pero respaldada por un store en memoria inicializado desde el snapshot.
+- `scripts/export-demo-snapshot.ts`: genera el snapshot leyendo una base SQLite con `better-sqlite3` (sin Prisma).
+
+### Regenerar el snapshot
+
+El script necesita un archivo SQLite con el schema de la app. Por defecto usa `dev.db` en la raíz del repo:
+
+```bash
+npm run demo:snapshot
+# o bien:
+npx tsx scripts/export-demo-snapshot.ts [ruta-a-la-db] [ruta-de-salida]
+```
+
+El JSON resultante se commitea. El workflow de GitHub Actions **no** accede a ninguna base: la demo usa el snapshot versionado.
+
+### Datos de ejemplo
+
+`npm run demo:data` enriquece el snapshot con datos sintéticos reproducibles: rellena los campos vacíos de las postulaciones reales y agrega 21 postulaciones de muestra con empresas, puestos, contactos y fechas variadas.
+
+Es idempotente: los registros generados usan ids con prefijo `demo-`, así que volver a correrlo los reemplaza en lugar de duplicarlos. Las postulaciones reales se conservan.
+
+```bash
+npm run demo:data
+```
+
+Ojo: `npm run demo:snapshot` vuelve a leer la base y descarta los datos sintéticos. El orden es snapshot y después datos.
+
+La constante `CONTACTED_ENVIADO_INDEXES` controla cuántas postulaciones en estado `ENVIADO` ya recibieron respuesta. Se mantiene por debajo del total a propósito, para que el KPI "% contactado" no quede fijo en 100 %.
+
+### Excel para pruebas manuales
+
+`npm run demo:excel` genera `demo-import.xlsx` con las mismas postulaciones, en el formato que espera el importador de la aplicación completa (`POST /api/import`, campo `file`).
+
+```bash
+npm run demo:excel                      # 25 filas: reales + sintéticas
+npm run demo:excel -- --synthetic-only  # solo las 21 sintéticas
+npm run demo:excel -- ruta/salida.xlsx  # ruta alternativa
+```
+
+El archivo está en `.gitignore`: es un derivado del snapshot, no una fuente.
+
+Para importarlo: levantar el ambiente de desarrollo con el importador disponible (rama `feat/vps_hosting`), entrar con sesión iniciada y subir el archivo desde la pantalla de importación. El archivo no incluye datos de acceso.
+
+Dos límites que vienen del importador, no de este export:
+
+- **`contacto` no se importa.** El flujo de importación no persiste ese campo, así que las postulaciones quedan sin contacto.
+- **Los CVs pierden el prefijo `CV `.** El importador deriva el nombre del CV del encabezado quitando ese prefijo, así que en la base quedan como `Lider`, `Dev`, `DevOps` y `Backend`. La app completa ya tiene `CV Lider` en su catálogo, por lo que el import crea `Lider` como uno nuevo.
+
+Importar las 25 filas sobre una base que ya tiene las 4 postulaciones reales las duplica. Usá `--synthetic-only` si querés evitar eso.
 
 ## Desarrollo local
 
 ```bash
 npm install
-npx prisma migrate dev   # crea prisma/dev.db y aplica el schema
-npm run db:seed          # catálogos iniciales (Plataforma, Formato de Postulación, Perfil)
 npm run dev
 ```
 
-Abrí [http://localhost:3000](http://localhost:3000).
+Abrí [http://localhost:3000](http://localhost:3000). No hace falta base de datos.
 
-## Despliegue con Docker
-
-```bash
-docker compose up -d --build
-```
-
-Esto construye la imagen, aplica las migraciones y siembra los catálogos automáticamente al arrancar (`docker-entrypoint.sh`), y persiste la base SQLite en `./data/dev.db` (bind mount), por lo que los datos sobreviven a `docker compose down` / reconstrucciones de la imagen.
-
-La app queda disponible en [http://localhost:3000](http://localhost:3000).
-
-Para cambiar el puerto expuesto, editar `ports` en `docker-compose.yml`.
-
-## Despliegue en VPS Hostinger con HTTPS
-
-Este flujo genera un paquete para un VPS `linux/amd64`. No modifica el Compose de desarrollo. Antes de preparar las imágenes, confirmá en el VPS:
+## Build y despliegue en GitHub Pages
 
 ```bash
-uname -m
+npm run build
 ```
 
-El resultado esperado es `x86_64`. Si es distinto, no continúes con este paquete: hay que ajustar la plataforma de build.
-
-### Preparar el paquete
-
-En una máquina con Bash, Docker Buildx y acceso a Docker Hub y npm registry:
+Genera `out/` con el sitio estático. Para publicar en `https://damiancosmelli.github.io/trackerpos/`, el build debe usar el prefijo del repositorio:
 
 ```bash
-bash scripts/build-export-vps.sh
-bash scripts/package-vps.sh
+NEXT_PUBLIC_BASE_PATH=/trackerpos npm run build
 ```
 
-Los scripts crean:
+### Workflow
 
-- `dist/trackerpos-amd64.tar.gz`: imagen de TrackerPOS, construida para `linux/amd64`.
-- `dist/trackerpos-vps.tar.gz`: paquete único con la imagen de TrackerPOS, Compose, Caddyfile, plantilla de entorno y cargador.
+`.github/workflows/deploy-demo.yml` publica en la rama `gh-pages` cuando:
 
-El paquete no contiene el repositorio, `.git`, `.env` real ni la base de datos. Caddy no se exporta: Compose descarga su imagen oficial `caddy:2.11.9-alpine` directamente en el VPS, por lo que este necesita salida de red a Docker Hub.
+- se hace push a la rama `demo` (un PR de `preview` mergeado a `demo` produce ese push), o
+- se ejecuta manualmente con `workflow_dispatch`.
 
-Transferí `dist/trackerpos-vps.tar.gz` al VPS con el método habitual. En el VPS necesitás Docker Engine, Docker Compose y permitir TCP 80/443 en el firewall de Hostinger y en el firewall del sistema operativo.
+Pasos manuales en el repositorio, una sola vez:
 
-### Iniciar en el VPS
+1. Crear y pushear las ramas `preview` y `demo`.
+2. Settings → Pages → Source: **Deploy from a branch** → rama `gh-pages`, carpeta `/ (root)`.
+3. Mergear un PR de `preview` a `demo` y verificar el run del workflow.
 
-Desde el directorio donde copiaste el paquete:
+Si se usa un dominio propio o un repositorio `usuario.github.io`, ajustar `NEXT_PUBLIC_BASE_PATH` (o dejarlo vacío).
 
-```bash
-tar -xzf trackerpos-vps.tar.gz
-cd trackerpos-vps
-cp .env.example .env
-```
+## Qué funciona en la demo
 
-Editá `.env`: asigná a `APP_HOST` la IP pública del VPS o un nombre privado que resuelva a esa IP, y reemplazá `AUTH_SECRET` por un valor aleatorio (por ejemplo, `openssl rand -base64 32`). Después ejecutá:
+- Tabla de postulaciones con filtros por texto, estado, plataforma, CV, moneda y rango de fechas.
+- Alta, edición, borrado y cambio de estado, reflejados al instante.
+- Creación de catálogos inline (plataforma, empresa, CV, formato) al cargar una postulación.
+- Edición del perfil (LinkedIn / portfolio).
+- Panel de estadísticas calculado desde el estado en memoria.
 
-```bash
-./scripts/load-app-image.sh
-docker compose -f docker-compose.vps.yml pull caddy
-docker compose -f docker-compose.vps.yml up -d
-docker compose -f docker-compose.vps.yml ps
-```
+## Qué no está disponible
 
-El script carga localmente la imagen de TrackerPOS; Caddy se descarga por separado. Compose no publica el puerto 3000 de la app. SQLite queda persistida en `./data` y Caddy conserva su CA y certificados en los volúmenes `caddy_data` y `caddy_config`.
-
-### Confiar en HTTPS sin dominio
-
-Caddy usa su CA interna, no un certificado confiable públicamente. Para confiar en el certificado desde los clientes, copiá solo el certificado raíz público desde el VPS:
-
-```bash
-docker compose -f docker-compose.vps.yml cp \
-  caddy:/data/caddy/pki/authorities/local/root.crt \
-  ./caddy-root.crt
-```
-
-Transferí `caddy-root.crt` a cada cliente e instalalo como autoridad raíz confiable según el sistema operativo o navegador. **No copies ni distribuyas la clave privada de la CA.** Si usás la IP pública como `APP_HOST`, verificá que el certificado incluya esa IP en el SAN; si no, usá un nombre privado resoluble por los clientes.
+- Login, cambio de contraseña y sesiones.
+- Importación desde Excel, exportación a Excel, backup y restauración.
+- Persistencia: cualquier cambio se pierde al recargar.
 
 ## Modelo de datos
 
-- **Postulacion**: plataforma, estado (Enviado/En Curso/Rechazado/StandBy), fecha de postulación, empresa, puesto, URL del aviso, CV enviado, formato(s) de postulación (multi-select), remuneración bruta + moneda, contacto, fecha de contacto, observaciones.
-- **Catálogos configurables** (Plataforma, CV, Formato de Postulación): se pueden extender desde la propia UI al crear o editar una postulación ("Crear ...").
-- **Perfil**: link de LinkedIn y portfolio, mostrados en la barra superior con botón de copiar.
-
-## Importar desde Excel
-
-Desde la vista principal, botón "Importar Excel". Se espera el formato histórico:
-
-- Fila de encabezado con columnas `Plataforma`, `Estado`, `Fecha de Post.`, `Empresa`, `Puesto`, `URL Aviso`, columnas booleanas de CV (cualquier nombre, se usan como catálogo), columnas booleanas de Formato (`Form Web`, `Postulacion Directa`, `Email`, `Linkedin Chat`), `Rem. Bruta`, `Fecha de Contacto`, `Observaciones`, `URL`, `usuario`, `pass`.
-- Las fechas se interpretan como `DD/MM/YYYY`.
-- `URL`, `usuario` y `pass` se concatenan dentro de `Observaciones` (no se guardan como campos propios).
-- Las filas superiores con los links de perfil (LinkedIn/GitHub) del excel se ignoran.
-- El resultado del import reporta fila por fila los registros que no se pudieron importar (por ejemplo, un estado no reconocido), sin abortar el resto.
-
-## Riesgos conocidos aceptados
-
-- `@prisma/config` (dependencia de `prisma`) arrastra una advisory de `effect` (ReDoS) sin fix disponible en la última versión estable al momento de construir esto; no es alcanzable desde el tráfico de la app (solo afecta al CLI de Prisma).
-- `exceljs` depende de `uuid@8` (advisory moderada sobre un parámetro `buf` que `exceljs` no utiliza).
-- El contenedor corre como `root` (no se agregó un usuario no-root): para una app single-user en red local, el costo de hacerlo bien (ajustar permisos del volumen montado sin romper la persistencia) no se justificó frente al riesgo. Si se expone la app más allá de la red local, conviene revisar esto.
+- **Postulacion**: plataforma, estado (Enviado / En Curso / Rechazado / StandBy), fecha de postulación, empresa, puesto, URL del aviso, CV enviado, formato(s), remuneración bruta + moneda, contacto, fecha de contacto y observaciones.
+- **Catálogos**: plataforma, CV, formato, empresa, estado y moneda.
+- **Perfil**: links de LinkedIn y portfolio, mostrados en la barra superior con botón de copiar.

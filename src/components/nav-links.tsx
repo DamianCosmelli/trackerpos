@@ -7,7 +7,6 @@ import { cn } from "cn";
 const LINKS = [
   { href: "/", label: "Postulaciones" },
   { href: "/estadisticas", label: "Estadísticas" },
-  { href: "/admin", label: "Administración" },
 ];
 
 export function NavLinks() {
@@ -23,6 +22,7 @@ export function NavLinks() {
           <Link
             key={link.href}
             href={link.href}
+            prefetch={false}
             className={cn(
               "relative py-1 transition-colors",
               active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
